@@ -1,0 +1,401 @@
+var forex_rates;
+var forex_currencies;
+
+$(document).ready(function () {
+
+    /*--- Mobile Menu ---*/
+    // $('.menu-icon').bind('touchstart mousedown', function(e){
+    // 	$(".mobile-nav li").removeClass("open");
+    // 	$(".sub-nav").slideUp(200);
+    // 	$("body").toggleClass("menu-open");
+    // 	if($("body").hasClass("search-open")){
+    // 		$("body").removeClass("search-open");
+    // 	}
+    // 	return false;
+    // });
+
+    //uncheck later
+    //getForexRates();
+
+    //getForexCurrencies();
+
+
+    $('body').on('touchstart mousedown', function (event) {
+        if ($(event.target).is('body.menu-open') || $(event.target).is('.menu-close')) {
+            $('body').removeClass('menu-open');
+            $('.mobile-nav .has-children ul').addClass('is-hidden');
+            $('.move-out').removeClass('move-out');
+            event.preventDefault();
+        }
+    });
+
+    $('.mobile-nav .has-children').children('a').on('touchstart mousedown', function (event) {
+        event.preventDefault();
+        var selected = $(this);
+        selected.next('ul').removeClass('is-hidden').end().parent('.has-children').parent('ul').addClass('move-out');
+        $('.mobile-nav').scrollTop(0);
+    });
+
+    $('.go-back').on('touchstart mousedown', function (event) {
+        event.preventDefault();
+        var selected = $(this);
+        selected.parent('ul').addClass('is-hidden').parent('.has-children').parent('ul').removeClass('move-out');
+        $('.mobile-nav').scrollTop(0);
+    });
+
+    /*--- Mobile Search Button ---*/
+    $(".search-icon").click(function (e) {
+        $("body").toggleClass("search-open");
+        if ($("body").hasClass("search-open")) {
+            $(".search-box").focus();
+            $('html,body').animate({
+                scrollTop: 47
+            }, 800);
+        }
+        return false;
+    });
+
+
+    $(".search-box").keyup(function (e) {
+        if (!$(this).val()) {
+            $(".search-cancel").hide();
+            $(".suggestions-list").slideUp(150);
+        } else {
+            $(".search-cancel").show();
+            $(".suggestions-list").slideDown(150);
+        }
+
+    });
+
+    $(".search-cancel").click(function (e) {
+        $(".search-box").val("").focus();
+        $(".suggestions-list").slideUp(150);
+        $(this).hide();
+    });
+
+    /*
+    * Digital Banking
+     */
+    //uncheck later
+    //getDigitalBankingData(2, 1);// Preload default entries on page load of digital banking
+
+    $("#quarter").change(function (ev) {
+        var mainCategoryId = $(this).find('option:selected').data('id');
+        var activeSubCategory = $('ul#digital-banking-tabs').find('li.active').data('id');
+        getDigitalBankingData(mainCategoryId, activeSubCategory);
+
+    });
+    $('.tabcontent:first').show();
+    //var selectedTab = $('ul#digital-banking-tabs').find('li.active');
+    $("ul#digital-banking-tabs").click(function (ev) {
+        var selectedTab = $('ul#digital-banking-tabs').find('li.active');
+        var mainCategoryId = $('#quarter').find('option:selected').data('id');
+        var activeSubCategory = $('ul#digital-banking-tabs').find('li.active').data('id');
+        if (selectedTab.data('name') == "Personal") {
+
+        }
+        getDigitalBankingData(mainCategoryId, activeSubCategory);
+    });
+    //if (selectedTab.data('name') == "Personal") {
+
+    //}
+    //getDigitalBankingData(mainCategoryId, activeSubCategory);
+
+
+    function getDigitalBankingData(mainCategoryId, activeSubCategory) {
+
+        var request = {
+
+            'option': 'com_ajax',
+
+            'module': 'home_card',
+
+            'method': 'getDiasporaProducts',
+
+            'data': {
+                'mainCategoryId': mainCategoryId,
+                'activeSubCategory': activeSubCategory,
+            },
+            'format': 'json'
+        };
+
+        $.ajax({
+            type: 'POST',
+            data: request,
+            cache: false,
+        }).done(function (response) {
+            $('#dynamicContent').empty();
+            $('#dynamicContent').html(response.data.data);
+
+            $('.rt').each(function () {
+                $(this).addClass('owl-carousel');
+                $(this).owlCarousel({
+                    autoplay: false,
+                    mouseDrag: false,
+                    loop: false,
+                    responsiveRefreshRate: 0,
+                    dots: false,
+                    nav: true,
+                    margin: 20,
+                    responsive: {
+                        0: {
+                            items: 1
+                        },
+                        600: {
+                            items: 2
+                        },
+                        1074: {
+                            items: 4
+                        }
+                    }
+                });
+            });
+            $('.equal-height').matchHeight();
+            $('.cardtitle-height').matchHeight();
+            $('.cardtext-height').matchHeight();
+            $('.owl-item', '.owl-item.cloned', '.owl-item.cloned.active').matchHeight();
+
+        })
+    }
+
+    /*
+    * Branch Locate us search
+     */
+
+
+    // $("#myInput").on("keyup", function () {
+    //     var input_value = document.getElementById("myInput").value;
+    //     var value = input_value.toLowerCase().trim();
+    //     //alert(value)
+    //     $("#branches-list li").show().filter(function () {
+    //         return $(this).text().toLowerCase().trim().indexOf(value) == -1;
+    //     }).hide();
+    // })
+
+    // if (document.getElementById("myInput").value != "") {
+    //     var input_value = document.getElementById("myInput").value;
+    //     var value = input_value.toLowerCase().trim();
+    //     //alert(value)
+    //     $("#branches-list li").show().filter(function () {
+    //         return $(this).text().toLowerCase().trim().indexOf(value) == -1;
+    //     }).hide();
+    // }
+
+
+    /*
+    * Agents Locate us search
+    */
+
+
+    $("#searchkeyword").on("keyup", function () {
+        var input_value = document.getElementById("searchkeyword").value;
+        var value = input_value.toLowerCase().trim();
+        $("#agent-list li").show().filter(function () {
+            return $(this).text().toLowerCase().trim().indexOf(value) == -1;
+        }).hide();
+
+        if (input_value = document.getElementById("searchkeyword").value != "") {
+            var value_search = document.getElementById("searchkeyword").value;
+            var value_trim = value_search.toLowerCase().trim();
+            $("#agents-list li").show().filter(function () {
+                return $(this).text().toLowerCase().trim().indexOf(value_trim) == -1;
+            }).hide();
+        }
+    });
+
+    /*
+* ATMS Locate us search
+*/
+
+
+    $("#t-myInput").on("keyup", function () {
+        var input_value = document.getElementById("t-myInput").value;
+        var value = input_value.toLowerCase().trim();
+        $("#atms-list li").show().filter(function () {
+            return $(this).text().toLowerCase().trim().indexOf(value) == -1;
+        }).hide();
+
+        if (input_value = document.getElementById("t-myInput").value != "") {
+            var input_value = document.getElementById("t-myInput").value;
+            var value = input_value.toLowerCase().trim();
+            $("#atms-list li").show().filter(function () {
+                return $(this).text().toLowerCase().trim().indexOf(value) == -1;
+            }).hide();
+        }
+    });
+
+    //
+    // $("#select-gent-town").on('change', function () {
+    //     var town = $(this).val();
+    //     var request = {
+    //         'option': 'com_ajax',
+    //         'module': 'home_card',
+    //         'method': 'getAgents',
+    //         'data': {
+    //             'town': town,
+    //         },
+    //         'format': 'json'
+    //     };
+    //
+    //     $.ajax({
+    //         type: 'POST',
+    //         data: request,
+    //
+    //     }).done(function (response) {
+    //
+    //         //console.log(response)
+    //         // let dynamicContent = $('#dynamicContent').empty();
+    //         $('agents-list').html(response.data.data);
+    //
+    //     })
+    //
+    // });
+
+
+    var tabcontent = document.getElementsByClassName("tabcontent");
+    var tablinks = $('#activatetabs').find('.tablinks');
+    var targetTab = tablinks.filter(function (i, element) {
+        return $(element).hasClass("active");
+    })[0];
+    var activeDiv = $(targetTab).attr("data-class");
+
+    var tabcontentLoop = document.querySelectorAll(".tabcontent");
+
+    $(tabcontent).hide();
+    for (let i = 0; i < tabcontentLoop.length; i++) {
+        const element = tabcontentLoop[i];
+        // console.log(dataClass)
+        if (i == 0) {
+            //$(element).addClass('d-block');
+            $(element).fadeIn('500');
+        }
+        if ($(element).hasClass(activeDiv)) {
+            $(element).fadeIn();
+            // matchIt();
+        }
+
+
+    }
+    //$('.tabcontent:first').show();
+
+
+    function getForexRates() {
+        var request = {
+            'option': 'com_ajax',
+            'module': 'careers',
+            'method': 'getRates',
+            'data': {},
+            'format': 'json'
+        };
+
+
+        $.ajax({
+            type: 'GET',
+            data: request,
+
+        }).done(function (response) {
+
+
+            //console.log(response.data)
+
+            forex_rates = response.data
+
+
+        })
+
+    }
+
+    function getForexCurrencies() {
+        var request = {
+            'option': 'com_ajax',
+            'module': 'careers',
+            'method': 'getCurrencies',
+            'data': {},
+            'format': 'json'
+        };
+
+
+        $.ajax({
+            type: 'GET',
+            data: request,
+
+        }).done(function (response) {
+
+            forex_currencies = response.data;
+
+            console.log(forex_currencies);
+
+
+        })
+
+    }
+
+
+});
+
+/*
+	Forex calculator
+		 */
+$("#from-rate").change(function () {
+    calcalteRate();
+});
+
+$("#to-rate").change(function () {
+    calcalteRate();
+});
+
+//document.getElementById("from-rate").addEventListener('change', calcalteRate);
+//document.getElementById("to-rate").addEventListener('change', calcalteRate);
+var forexConveter = document.getElementById("forex-amount");
+if (forexConveter) {
+    document.getElementById("forex-amount").addEventListener("keyup", calcalteRate);
+}
+
+function calcalteRate() {
+    var amount = $("#forex-amount").val();
+    var currency = $("#to-rate").val();
+    var action = $("#from-rate").val();
+    var buying_rate;
+    var selling_rate;
+    var abbrev = 'CDF';
+    var model = {};
+    model.Currency = currency;
+
+    $.ajax({
+        type: "POST",
+        url: document.baseURI + "umbraco/api/Forex/GetRates",
+        data: JSON.stringify(model),
+        beforeSend: function () {
+        },
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        async: true,
+        statusCode: {
+            200: function (data) {
+                var output = "";
+                if (data != null) {
+                    console.log(data);
+                    buying_rate = data.Buying;
+                    selling_rate = data.Selling;
+                    console.log(data.Buying);
+                    if (action === 'buy') {
+                        var result = amount * buying_rate;
+                    } else {
+                        var result = amount * selling_rate;
+                    }
+
+                    $('.forexamount').text(abbrev + ' ' + result.toFixed());
+                }
+                else {
+                    
+                }
+            }
+        },
+        error:
+            function (res) {
+            },
+        complete: function () {
+        }
+    });
+
+}

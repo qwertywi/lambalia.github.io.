@@ -1,0 +1,342 @@
+$(document).ready(function () {
+        $("select[name='year_filter_newsroom']").change(function () {
+        var year = $(this).val();
+        // alert(year);
+
+        if (year) {
+            var request = {
+                'option': 'com_ajax',
+                'module': 'breadcrumbs',
+                'method': 'getPressRelease',
+                'data': {'year': year},
+                'format': 'json'
+            };
+            // alert(request2);
+            $.ajax({
+                type: 'POST',
+                data: request,
+                success: function (result) {
+                    // console.log(result);
+
+                    $("#pgnprsls").html(result);
+                    $('.share-icons.owl-carousel').owlCarousel();
+                    // COPYLINK
+                    $('body').on('click', 'button[title="Click to copy this link."]', function (e){
+                    // $('button[title="Click to copy this link."]').click(function () {
+                            var copyText = $(this).parent().parent().find("input");
+
+                            /* Select the text field */
+                            copyText.select();
+                            // copyText.setSelectionRange(0, 99999); /*For mobile devices*/
+
+                            /* Copy the text inside the text field */
+                            document.execCommand("Copy");
+
+                            /* Alert the copied text */
+
+                            setTimeout(function () {
+                                $(".copy-link .alert-success").slideDown();
+                            }, 10);
+                            setTimeout(function () {
+                                $(".copy-link .alert-success").slideUp();
+                            }, 4000);
+                        });
+                    $('.equal-height').matchHeight({property: 'height'});
+                    $(window).off("unveil");
+
+                    var request2 = {
+                        'option': 'com_ajax',
+                        'module': 'breadcrumbs',
+                        'method': 'getPressReleasePaginate',
+                        'data': {},
+                        'year': year,
+                        'format': 'json'
+                    };
+                    // alert(request2);
+                    $.ajax({
+                        type: 'POST',
+                        data: request2,
+                        success: function (result) {
+                            // console.log(result);
+                            $("#pgnprsls").html(result);
+                            $('.share-icons.owl-carousel').owlCarousel();
+                            $('body').on('click', 'button[title="Click to copy this link."]', function (e){
+                                // $('button[title="Click to copy this link."]').click(function () {
+                                var copyText = $(this).parent().parent().find("input");
+
+                                /* Select the text field */
+                                copyText.select();
+                                // copyText.setSelectionRange(0, 99999); /*For mobile devices*/
+
+                                /* Copy the text inside the text field */
+                                document.execCommand("Copy");
+
+                                /* Alert the copied text */
+
+                                setTimeout(function () {
+                                    $(".copy-link .alert-success").slideDown();
+                                }, 10);
+                                setTimeout(function () {
+                                    $(".copy-link .alert-success").slideUp();
+                                }, 4000);
+                            });
+                            $("#filterpag-1").removeClass('current');
+                            $("#filterpag-" + 1).addClass('current');
+                            $('.equal-height').matchHeight({property: 'height'});
+                        },
+
+
+                    });
+
+                    // $("#filterpag-1").removeClass('current');
+                    // $("#filterpag-" + 1).addClass('current');
+                },
+            });
+
+        } else {
+            $('select[name="filter_sport"]').empty();
+        }
+    });
+    //submitting form in the join network page
+    $('#submitjoinournetwork').on('click', function (e) {
+        e.preventDefault();
+
+        var name = jQuery("#name"), email = jQuery("#email"), phone = jQuery("#phone"), location = jQuery("#location"), titlejn = jQuery("#titlejn");
+        alert(name);
+        var validateall = false;
+        $('select[required]').focus(function () {
+            if ($(this).hasClass('error')) {
+                $(this).removeClass('error');
+                $(this).attr('placeholder', 'Select Topic');
+            }
+        });
+
+        $('textarea[required]').focus(function () {
+            if ($(this).hasClass('error')) {
+                $(this).removeClass('error');
+                $(this).attr('placeholder', 'Question');
+            }
+        });
+        $('.textbox[required]').focus(function () {
+            if ($(this).closest('.field').hasClass('error')) {
+                $(this).closest('.field').removeClass('error');
+            }
+        });
+        if (name.val() == "") {
+            $(name).closest('.field').addClass('error');
+            validateall = true;
+        }
+        if (phone.val() == "") {
+            $(phone).closest('.field').addClass('error');
+            $('.msg-error').show();
+            validateall = true;
+        }
+
+        if (email.val() == "") {
+            $(email).closest('.field').addClass('error');
+            validateall = true;
+        }
+        if (location.val() == "") {
+            $(location).closest('.field').addClass('error');
+            validateall = true;
+        }
+
+        if (validateall == true) {
+            return false;
+        }
+        var request = {
+            'option': 'com_ajax',
+            'module': 'breadcrumbs',
+            'method': 'Join',
+            'data': {
+                'name': name.val(),
+                'phone': phone.val(),
+                'email': email.val(),
+                'location': location.val(),
+                'titlejn': titlejn.val(),
+            },
+            'format': 'json'
+        };
+
+        jQuery.ajax({
+            data: request, type: 'POST', success: function (response) {
+
+                var data = JSON.parse(response);
+                // console.log(data);
+                if (data.success == true) {
+                    $("#joinournetwork.frm").reset();
+                    //ga('send', 'event', 'Product Enquiry', 'Submit Product Leads', prdname.val(), prdid.val());
+
+                    //  console.log(resp);
+                    // $(".textbox").val("");
+                    // $("#msg-error-agent").hide();
+                    // $("#msg-success-agent").show();
+                    // $("input[type=text]").val("");
+                    // $("input[type=email]").val("");
+                    // $("#category").val("");
+                    $("#success").html("Thank you for submitting your request.We will get back to you soon.");
+                    // scrollToElement("#success");
+                    setTimeout(function () {
+                        // $("#msg-success-diaspora").show();
+                    }, 3000);
+                    return false;
+                } else {
+                    jQuery("#error").html("Error submitting your request. Please try again.");
+                    // scrollToElement("#error");
+                    return false;
+                }
+            }, error: function (response) {
+                console.log(response);
+            }
+        });
+        return false;
+    });
+});
+function paginatepressreleases(id, offset = null, pageNo = null) {
+    // alert('id');
+    var year = $('#year_filter_newsroom').val();
+    // alert(year);
+    $(".filterevs").removeClass('current');
+    $("#filtercat-" + id).addClass('current');
+    $(".pagactive").removeClass('current');
+    jQuery.ajax({
+        data: {
+            id:id,
+            offset: offset,
+            year: year,
+            option: "com_ajax",
+            module: "breadcrumbs",
+            method: "getPressReleasePaginate",
+            format: "html"
+        }, success: function (result) {
+            // console.log(result);
+            $("#pgnprsls").html(result);
+            $('.share-icons.owl-carousel').owlCarousel();
+            $('body').on('click', 'button[title="Click to copy this link."]', function (e){
+                // $('button[title="Click to copy this link."]').click(function () {
+                var copyText = $(this).parent().parent().find("input");
+
+                /* Select the text field */
+                copyText.select();
+                // copyText.setSelectionRange(0, 99999); /*For mobile devices*/
+
+                /* Copy the text inside the text field */
+                document.execCommand("Copy");
+
+                /* Alert the copied text */
+
+                setTimeout(function () {
+                    $(".copy-link .alert-success").slideDown();
+                }, 10);
+                setTimeout(function () {
+                    $(".copy-link .alert-success").slideUp();
+                }, 4000);
+            });
+            $("#filterpag-1").removeClass('current');
+            $("#filterpag-" + pageNo).addClass('current');
+            // $('.calendar-event').matchHeight({property: 'height'});
+            $('.equal-height').matchHeight();
+        }, error: function () {
+        }
+    });
+    return false
+}
+function paginategallery(id, offset = null, pageNo = null) {
+    // alert('id');
+    // var year = $('#year_filter_newsroom').val();
+    // alert(year);
+    $(".filterevs").removeClass('current');
+    $("#filtercat-" + id).addClass('current');
+    $(".pagactivegal").removeClass('current');
+    jQuery.ajax({
+        data: {
+            id:id,
+            offset: offset,
+            // year: year,
+            option: "com_ajax",
+            module: "breadcrumbs",
+            method: "getGalleryPaginate",
+            format: "html"
+        }, success: function (result) {
+            // console.log(result);
+            $("#pgtgallery").html(result);
+            $('.share-icons.owl-carousel').owlCarousel();
+            $('body').on('click', 'button[title="Click to copy this link."]', function (e){
+                // $('button[title="Click to copy this link."]').click(function () {
+                var copyText = $(this).parent().parent().find("input");
+
+                /* Select the text field */
+                copyText.select();
+                // copyText.setSelectionRange(0, 99999); /*For mobile devices*/
+
+                /* Copy the text inside the text field */
+                document.execCommand("Copy");
+
+                /* Alert the copied text */
+
+                setTimeout(function () {
+                    $(".copy-link .alert-success").slideDown();
+                }, 10);
+                setTimeout(function () {
+                    $(".copy-link .alert-success").slideUp();
+                }, 4000);
+            });
+            $("#filterpaggal-1").removeClass('current');
+            $("#filterpaggal-" + pageNo).addClass('current');
+            // $('.calendar-event').matchHeight({property: 'height'});
+            $('.equal-height').matchHeight();
+        }, error: function () {
+        }
+    });
+    return false
+}
+
+function paginatepubz(id, offset = null, pageNo = null) {
+    // alert('id');
+    // var year = $('#year_filter_newsroom').val();
+    // alert(year);
+    $(".filterevs").removeClass('current');
+    $("#filtercat-" + id).addClass('current');
+    $(".pagactivepub").removeClass('current');
+    jQuery.ajax({
+        data: {
+            id:id,
+            offset: offset,
+            // year: year,
+            option: "com_ajax",
+            module: "breadcrumbs",
+            method: "getPubzPaginate",
+            format: "html"
+        }, success: function (result) {
+            // console.log(result);
+            $("#pgnppubz").html(result);
+            $('.share-icons.owl-carousel').owlCarousel();
+            $('body').on('click', 'button[title="Click to copy this link."]', function (e){
+                // $('button[title="Click to copy this link."]').click(function () {
+                var copyText = $(this).parent().parent().find("input");
+
+                /* Select the text field */
+                copyText.select();
+                // copyText.setSelectionRange(0, 99999); /*For mobile devices*/
+
+                /* Copy the text inside the text field */
+                document.execCommand("Copy");
+
+                /* Alert the copied text */
+
+                setTimeout(function () {
+                    $(".copy-link .alert-success").slideDown();
+                }, 10);
+                setTimeout(function () {
+                    $(".copy-link .alert-success").slideUp();
+                }, 4000);
+            });
+            $("#filterpagpub-1").removeClass('current');
+            $("#filterpagpub-" + pageNo).addClass('current');
+            // $('.calendar-event').matchHeight({property: 'height'});
+            $('.equal-height').matchHeight();
+        }, error: function () {
+        }
+    });
+    return false
+}

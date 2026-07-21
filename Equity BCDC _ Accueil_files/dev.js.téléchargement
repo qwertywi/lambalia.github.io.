@@ -1,0 +1,393 @@
+function format(item) {
+    if (!item.id) {
+        return item.text;
+    }
+    var countryUrl = "https://hatscripts.github.io/circle-flags/flags/";
+    var url = countryUrl;
+    var img = $("<img>", {
+        class: "img-flag",
+        width: 26,
+        src: url + item.element.dataset.initial.toLowerCase() + ".svg"
+        //   src: url + item.element.value.toLowerCase() + ".svg"
+    });
+    // alert(url + item.element.value.toLowerCase())
+    var span = $("<span>", {
+        text: " " + item.text
+    });
+    span.prepend(img);
+    return span;
+}
+// Recaptcha
+var notRobot = "";
+var verifyCallback = function (response) {
+    notRobot = response;
+    return response;
+};
+
+var expiredCall = false;
+
+var expiredCallback = function () {
+    notRobot = "";
+    grecaptcha.reset();
+}
+
+var onloadCallback = function () {
+    grecaptcha.render('html_element', {
+        'sitekey': '6LeWtuEZAAAAAHtUD8-HAv5wsTKtzxd2aGikEf-u',
+        'callback': verifyCallback,
+        'expired-callback': expiredCallback
+    });
+};
+
+var onloadCallback2 = function () {
+    grecaptcha.render('html_element2', {
+        'sitekey': '6LeWtuEZAAAAAHtUD8-HAv5wsTKtzxd2aGikEf-u',
+        'callback': verifyCallback,
+        'expired-callback': expiredCallback
+    });
+};
+
+var onloadCallback3 = function () {
+    grecaptcha.render('html_element3', {
+        'sitekey': '6LeWtuEZAAAAAHtUD8-HAv5wsTKtzxd2aGikEf-u',
+        'callback': verifyCallback,
+        'expired-callback': expiredCallback
+    });
+};
+
+var onloadCallbackBid = function () {
+    grecaptcha.render('html_elementBid', {
+        'sitekey': '6LeWtuEZAAAAAHtUD8-HAv5wsTKtzxd2aGikEf-u',
+        'callback': verifyCallback,
+        'expired-callback': expiredCallback
+    });
+};
+
+function IncrementDealsCounter(id) {
+    var deal_id = id;
+    var popup = "popup"
+    jQuery.ajax({
+        data: {
+            deal_id: deal_id,
+            type: popup,
+            option: "com_ajax",
+            module: "breadcrumbs",
+            method: "incrementDealsCounter",
+            format: "html"
+        },
+        success: function (result) {
+            console.log(result);
+        },
+        error: function () { }
+    });
+    return false
+}
+
+function IncrementDealsReservationCounter(id) {
+    var deal_id = id;
+    var reserve = "reserve"
+    jQuery.ajax({
+        data: {
+            deal_id: deal_id,
+            type: reserve,
+            option: "com_ajax",
+            module: "breadcrumbs",
+            method: "incrementDealsCounter",
+            format: "html"
+        },
+        success: function (result) {
+            console.log(result);
+        },
+        error: function () { }
+    });
+    return false
+}
+
+var attachment;
+var fd;
+
+$('#file1').on("change", function () {
+    fd = new FormData();
+    fd.append('file', $('#file1').prop('files')[0]);
+
+    jQuery.ajax({
+        data: fd,
+        type: 'POST',
+        url: "index.php?option=com_ajax&module=breadcrumbs&method=uploadDiasporaFile&format=json",
+        contentType: false,
+        processData: false,
+        beforeSend: function () {
+            $('button.card-btn').prop('disabled', true);
+            $("button.card-btn").html("Uploading");
+        },
+        success: function (res) {
+            attachment = res;
+            $('button.card-btn').prop('disabled', false);
+            $("button.card-btn").html("Submit");
+        },
+        error: function (err) {
+            console.log('Error uploading content:', err)
+        }
+    });
+});
+
+
+//$(function () {
+    // bind change event to select
+    $('#culturevariant').on('change', function () {
+        var url = $(this).val(); // get selected value
+        if (url) { // require a URL
+            window.location = url; // redirect
+        }
+        return false;
+    });
+
+$('#country-select').on('change', function () {
+    var url = $(this).val(); // get selected value
+    if (url) { // require a URL
+        if (url !== "#") {
+            window.open(url, "_blank");
+        }
+    }
+    return false;
+});
+//});
+
+//$(function () {
+//    var hash = window.location.hash;
+//    hash && $('ul.tabs-ul.tablinks a[href="' + hash + '"]').tab('show');
+//    $('ul.nav.nav-pills a').click(function (e) {
+//        $(this).tab('show');
+//        var scrollmem = $('body').scrollTop();
+//        window.location.hash = this.hash;
+//    });
+//});
+
+
+$(document).on('submit', 'form.pay_sendfilter', function (e) {
+    e.preventDefault();
+    var form = $(this);
+    prod_id = form[0].prod_id.value;
+    remittanceaction = $("#remittanceaction"+prod_id).val();
+    country1 = $("#country1"+prod_id).val();
+    country2 = $("#country2"+prod_id).val();
+    sub_id = $("#sub_id"+prod_id).val();
+    culture = $("#Culture" + prod_id).val();
+    token = form[0].__RequestVerificationToken.value;
+    $("#spinner"+prod_id).css('display', 'block');
+    $("div.paysend_res"+prod_id).css('display', 'none');
+
+    var model = {};
+    model.ContentCulture = culture;
+    model.FromCountry = country1;
+    model.ToCountry = country2;
+    model.ServiceType = remittanceaction;
+    model.ParentNodeId = prod_id;
+    model._RequestVerificationToken = token;
+    $.ajax({
+        type: "POST",
+        url: document.baseURI + "umbraco/api/IMTServices/GetServices",
+        data: JSON.stringify(model),
+        contentType: "application/json; charset=utf-8",
+        dataType: "json",
+        success: function (result) {
+            console.log(result);
+            var output = "";
+            if (result.length > 0) {
+                var output12 = "<div class='paysend paysend_res owl-carousel row p-0 m-0' style='opacity: 1!important'>" +
+                                "<div class='owl-stage-outer'>" +
+                                    "<div class='owl-stage'>" +
+                $.each(result, function (key, item) {
+                    output += "<div class='owl-item col-sm-12 col-md-6 col-xl-3' style='margin-right: 20px;'>" +
+                        "<div class='item card mdc-card'>" +
+                        "<div class='mdl-card__title mdl-card--expand card-img-top' style='background: url(" + item.CardImage + ") bottom right 15% no-repeat #90292a;background-position:center !important;'></div>" +
+                        "<div class='card-body btn-spacing equal-height' style='height: 198px;'>" +
+                        "<h5 class='card-title'>" + item.ProductName + "</h5>" +
+                        "<p class='card-text'>" +
+                            item.ProductExcerpt;
+                            if (item.OpenNewTab == true) {
+                                output += "<a href='" + item.ProductLink + "' target='_blank'><button class='card-btn'>" + item.ButtonCopy + "</button></a>"
+                            } else {
+                                output += "<a href='" + item.ProductLink + "'><button class='card-btn'>" + item.ButtonCopy + "</button></a>"
+                            }
+                            output += "</p>" +
+                            "</div>" +
+                        "</div>" +
+                    "</div>"
+                });
+                var output11 = "</div></div></div>";
+            }
+            else {
+                output += "<div class='text-centre text-warning'>" +
+                    "<h4 style='text-align:center;color:#2f2f2f;'>No results</h4>" +
+                "</div>";
+            }
+            $("div.paysend_res"+prod_id).css('display', 'block');
+            $('div.paysend_res'+prod_id).owlCarousel('destroy');
+            $('div.paysend_res'+prod_id).html(output);
+            $('div.paysend_res'+prod_id).owlCarousel({
+                autoplay: false,
+                mouseDrag: false,
+                loop: false,
+                responsiveRefreshRate: 0,
+                dots: false,
+                nav: true,
+                margin: 20,
+                responsive: {
+                    0: {
+                        items: 1,
+                    },
+                    600: {
+                        items: 2,
+                    },
+                    1074: {
+                        items: 4,
+                    },
+                },
+            });
+
+            $("#spinner"+prod_id).css('display', 'none');
+        },
+        error: function () { }
+    });
+    return false
+});
+
+// Tab specification
+function getUrlVars() {
+    var vars = [], hash;
+    var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+    for (var i = 0; i < hashes.length; i++) {
+        hash = hashes[i].split('=');
+        vars.push(hash[0]);
+        vars[hash[0]] = hash[1];
+    }
+
+    if (vars['tab'] == undefined) {
+        return;
+    }
+
+    document.querySelector(`[data-class="${vars['tab']}"]`).click()
+    setTimeout(() => {
+        document.querySelector(`[data-class="${vars['tab']}"]`).scrollIntoView()
+    }, 3000);
+    // $(window).load(function () {
+        // document.querySelector(`[data-class="${vars['tab']}"]`).click()
+        
+        // var target = $(`[data-class="${vars['tab']}"]`).attr("class");
+        // var distance = $('header').outerHeight();
+        // setTimeout(() => {
+            // if ($(target).length) {
+                // $('html, body').animate({
+                //     scrollTop: $(`[data-class="${vars['tab']}"]`).offset().top - distance
+                // }, 1000);
+            // }
+        // }, 1000);
+        // return false;
+    // })
+
+}
+$(document).ready(function(){
+    getUrlVars();
+})
+
+$(function () {
+
+    $(".threesecs").submit(function () {
+
+        $form = $(this);
+        $iframe = $("#output_frame");
+        $window = $(window);
+
+        $iframe.css({
+            height: 500,
+            width: 500,
+            position: "absolute",
+            left: ($window.width() / 2) - 250,
+            top: ($window.height() / 2) - 250,
+            background: "white"
+        });
+
+        $iframe.fadeIn('fast').delay(1000).fadeOut('slow');
+
+    });
+
+
+});
+
+$(document).ready(function () { $('#searchopt').submit(function (e) { e.preventDefault(); var srchword = $('input:text').val(); srchword = srchword.replace("+", ""); window.open(document.baseURI + 'rechercher/' + srchword, '_self'); }); });
+
+$(document).ready(function () { $('#searchopt-en').submit(function (e) { e.preventDefault(); var srchword = $('input:text').val(); srchword = srchword.replace("+", ""); window.open(document.baseURI + 'en/search/' + srchword, '_self'); }); });
+
+$(document).ready(function () {
+    $("#get-in-touch-form").submit(function (e) {
+
+        e.preventDefault();
+        if (notRobot.length < 1) {
+
+            document.getElementById('getInTouchSubmit').value = 'Checking Captcha Challenge...';
+            var head = document.getElementsByTagName('head')[0];
+            var script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = 'https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit';
+            head.appendChild(script);
+
+            document.getElementById('getInTouchSubmit').value = 'Submit Now';
+        }
+        if ($(this).valid() && notRobot.length > 1) {
+            var form = $(this);
+            if (form.valid()) {
+                var model = {};
+                model.FirstName = document.getElementById("FirstName").value;
+                model.LastName = document.getElementById("LastName").value;
+                model.EmailAddress = document.getElementById("EmailAddress").value;
+                model.Message = document.getElementById("Message").value;
+                model.PhoneNumber = document.getElementById("PhoneNumber").value;
+                model.ProductName = document.getElementById("Product").value;
+                model.EquityCustomer = document.getElementById("equitycustomer").value;
+                model.NodeId = document.getElementById("node").value;
+                model._RequestVerificationToken = document.getElementsByName("__RequestVerificationToken")[0].value;
+
+                var cardelements = document.getElementById('fonction');
+                if (typeof (cardelements) != 'undefined' && cardelements != null) {
+                    // Exists.
+                    model.Frequency = document.getElementById("frequency").value;
+                    model.AverageTransaction = document.getElementById("amount").value;
+                    model.Fonction = document.getElementById("fonction").value;
+                }
+
+                $.ajax({
+                    type: "POST",
+                    url: document.baseURI + "umbraco/api/Feedback/GetInTouch",
+                    data: JSON.stringify(model),
+                    beforeSend: function () {
+                        $("#get-in-touch-form").hide();
+                        $("#spinner").show()
+                    },
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    async: true,
+                    statusCode: {
+                        200: function (data) {
+                            var output = "";
+                        }
+                    },
+                    error:
+                        function (res) {
+                        },
+                    complete: function () {
+                        $("#spinner").hide();
+                        $("#output").show();
+                    }
+                });
+            }
+        }
+    });
+
+    //gtag
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-W1YJF2X1CS');
+
+});

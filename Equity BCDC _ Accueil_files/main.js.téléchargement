@@ -1,0 +1,2028 @@
+/*--- PAYSEND SLIDER ---*/
+function createPaySendSlider() {
+  if ($(window).width() >= 600) {
+    if ($(".paysend").length) {
+      $(".paysend").each(function () {
+        $(this).addClass("owl-carousel");
+        $(this).owlCarousel({
+          autoplay: false,
+          mouseDrag: false,
+          loop: false,
+          responsiveRefreshRate: 0,
+          dots: false,
+          nav: true,
+          margin: 20,
+          responsive: {
+            0: {
+              items: 1,
+            },
+            600: {
+              items: 2,
+            },
+            1074: {
+              items: 4,
+            },
+          },
+        });
+      });
+    }
+  } else {
+    $(".paysend").owlCarousel("destroy");
+    $(".paysend").removeClass("owl-carousel");
+  }
+}
+
+$(window).on("resize orientationchange", function () {
+  createPaySendSlider();
+});
+
+$(document).ready(function () {
+    $.fn.modal.Constructor.prototype.enforceFocus = function () { }
+  // MenuDropDown
+  $('.submenu').hide();
+  $('.col-menu1>ul>li, .mobile-nav2>.eazzy>ul>li').hover(function(){
+    $(this).find('.submenu').fadeToggle(300)
+  })
+
+  /** START EQUITY ASSETS AJAX PAGINATION */
+
+  $('.select2').select2();
+  $("#type").select2({
+    placeholder: "Type",
+    allowClear: true
+  });
+  $("#make").select2({
+    placeholder: "Make",
+    allowClear: true
+  });
+  // $('#type').select2();
+  // $('#make').select2();
+  // $('#model').select2();
+  // $('#location').select2();
+  // $('#minprice').select2();
+  // $('#maxprice').select2();
+
+  // SELECT BUTTON CHANGE
+  if ($('select').length) {
+
+    if ($('option[disabled]:selected').length !== 0) {
+      alert("All selected");
+    }
+
+    $(document).on('change', '#type', function () {
+      var type_id = $(this).val();
+      $.ajax({
+        type: "POST",
+        data: {
+          option: "com_ajax",
+          module: "breadcrumbs",
+          method: "getSelectValue",
+          data: {
+            type_id: type_id,
+          },
+          format: "json",
+
+        },
+        success: function (response) {
+          var result = JSON.parse(response);
+          var results = result.data;
+          $('#make').html(results);
+        },
+        error: function (response) {
+          var result = JSON.parse(response);
+          var results = result.data;
+          console.log(results);
+        },
+      });
+    });
+
+    $('#make').change(function () {
+      // alert($(this).val());
+      var make_id = $(this).val();
+      $.ajax({
+        type: "POST",
+        data: {
+          option: "com_ajax",
+          module: "breadcrumbs",
+          method: "getSelectValue",
+          data: {
+            make_id: make_id,
+          },
+          format: "json",
+        },
+        success: function (response) {
+          var result = JSON.parse(response);
+          var results = result.data;
+          $('#model').html(results);
+        },
+        error: function (response) {
+          var result = JSON.parse(response);
+          var results = result.data;
+          console.log(results);
+        },
+      });
+    });
+
+    // $('#location').change(function () {
+    //   // alert($(this).val());
+    //   var location_id = $(this).val();
+    //   $.ajax({
+    //     type: "POST",
+    //     data: {
+    //       option: "com_ajax",
+    //       module: "breadcrumbs",
+    //       method: "getSelectValue",
+    //       data: {
+    //         location_id: location_id,
+    //       },
+    //       format: "json",
+    //     },
+    //   });
+    // });
+
+    // $('#minprice').change(function () {
+    //   // alert($(this).val());
+    //   var minprice = $(this).val();
+    //   $.ajax({
+    //     type: "POST",
+    //     data: {
+    //       option: "com_ajax",
+    //       module: "breadcrumbs",
+    //       method: "getSelectValue",
+    //       data: {
+    //         minprice: minprice,
+    //       },
+    //       format: "json",
+    //     },
+    //   });
+    // });
+
+    // $('#maxprice').change(function () {
+    //   // alert($(this).val());
+    //   var maxprice = $(this).val();
+    //   $.ajax({
+    //     type: "POST",
+    //     data: {
+    //       option: "com_ajax",
+    //       module: "breadcrumbs",
+    //       method: "getSelectValue",
+    //       data: {
+    //         maxprice: maxprice,
+    //       },
+    //       format: "json",
+    //     },
+    //   });
+    // });
+
+    $('.searchform').submit(function (e) {
+      e.preventDefault();
+      var datastring = $(".searchform").serialize();
+      var category = $('.banner-txt').text();
+      $.ajax({
+        type: "POST",
+        data: {
+          option: "com_ajax",
+          module: "breadcrumbs",
+          method: "getAssetSearch",
+          data: {
+            datastring: datastring,
+            category: category
+          },
+          format: "json",
+
+        },
+        success: function (response) {
+          // var result = JSON.parse(response);
+          // var results = result.data;
+          $('.carddeck').owlCarousel('destroy');
+          if ($(".carddeck").length) {
+            $(".carddeck.owl-carousel").owlCarousel({
+              loop: false,
+              margin: 20,
+              nav: true,
+              dots: false,
+              // responsiveRefreshRate: true,
+              // // stagePadding: 25,
+              // autoWidth: true,
+              responsive: {
+                0: {
+                  items: 1,
+                },
+                600: {
+                  items: 2,
+                },
+                1100: {
+                  items: 3,
+                  margin: 30,
+                },
+                // 1680: {
+                //   items: 4,
+                // },
+              },
+            });
+          }
+          console.log(response);
+          $('.content-container').html(response);
+        },
+        error: function (response) {
+          // var result = JSON.parse(response);
+          // var results = result.data;
+          // console.log(results);
+        },
+      });
+    });
+
+  }
+
+
+
+  /** END EQUITY ASSETS AJAX PAGINATION */
+
+  //Increment deals counter on pop up opening
+
+  // mdc.ripple.MDCRipple.attachTo(document.querySelector('.foo-button'));
+  // const textField = new MDCTextField(document.querySelector('.mdc-text-field'));
+
+  // $('#myModal').modal()
+
+  // PAYSEND SLIDER INIT
+  createPaySendSlider();
+
+  $("#finder").on("click", function (e) {
+    e.preventDefault();
+    var service = $("#service").val();
+    // alert(service);
+    if (service == "Agent") {
+      var str = "&town=" + $("#town-ag").val();
+    } else {
+      var str = "&area=" + $("#area").val();
+    }
+    if (service != "") {
+        window.location.href = document.baseURI + "locate-us?service=" + service + str;
+    }
+  });
+
+  var tablinks = $("#activatetabs").find(".tablinks");
+  var targetTab = tablinks.filter(function (i, element) {
+    return $(element).hasClass("active");
+  })[0];
+  var activeDiv = $(targetTab).attr("data-class");
+
+  var tabcontentLoop = document.querySelectorAll(".tabcontent");
+
+  $(tabcontent).hide();
+  for (let i = 0; i < tabcontentLoop.length; i++) {
+    const element = tabcontentLoop[i];
+    // console.log(dataClass)
+      if ($(element).hasClass(activeDiv)) {
+          $(element).removeClass('d-none');
+      $(element).fadeIn();
+      matchIt();
+    }
+  }
+
+  if ($(".wrap-drop").length) {
+    function DropDown(el) {
+      this.dd = el;
+      this.placeholder = this.dd.children("span");
+      this.opts = this.dd.find("ul.drop li");
+      this.val = "";
+      this.index = -1;
+      this.initEvents();
+    }
+
+    DropDown.prototype = {
+      initEvents: function () {
+        var obj = this;
+        obj.dd.on("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          $(this).toggleClass("active");
+        });
+        obj.opts
+            .on("click", function () {
+              var opt = $(this);
+              obj.val = opt.text();
+              obj.index = opt.index();
+              obj.placeholder.text(obj.val);
+              opt.siblings().removeClass("selected");
+              opt.filter(':contains("' + obj.val + '")').addClass("selected");
+            })
+            .change();
+      },
+      getValue: function () {
+        return this.val;
+      },
+      getIndex: function () {
+        return this.index;
+      },
+    };
+
+    $(function () {
+      // create new variable for each menu
+      var dd1 = new DropDown($("#branches"));
+      var dd2 = new DropDown($("#products"));
+      $(document).click(function () {
+        // close menu on document click
+        $(".wrap-drop").removeClass("active");
+      });
+    });
+  }
+
+  // MATCH HEIGHT
+  function matchIt() {
+    $(".equal-height").matchHeight();
+    $(".cardtitle-height").matchHeight();
+    $(".cardtext-height").matchHeight();
+    $(".owl-item", ".owl-item.cloned", ".owl-item.cloned.active").matchHeight();
+  }
+
+  // MENU ICON
+  if ($(".menu-icon").length) {
+    /*--- Mobile Menu ---*/
+    $(".menu-icon").bind("touchstart mousedown", function (e) {
+      $(".mobile-nav li").removeClass("open");
+      $(".sub-nav").slideUp(200);
+      $("body").toggleClass("menu-open");
+      if ($("body").hasClass("search-open")) {
+        $("body").removeClass("search-open");
+      }
+      return false;
+    });
+
+    if ($(".deal-slider").length) {
+      $(".deal-slider.owl-carousel").owlCarousel({
+        items: 1,
+        loop: true,
+        autoplay: true,
+        margin: 0,
+        nav: false,
+        dots: true,
+      });
+    }
+
+    $("body").on("touchstart mousedown", function (event) {
+      if (
+          $(event.target).is("body.menu-open") ||
+          $(event.target).is(".menu-close")
+      ) {
+        $("body").removeClass("menu-open");
+        $(".mobile-nav .has-children ul").addClass("is-hidden");
+        $(".move-out").removeClass("move-out");
+        event.preventDefault();
+      }
+    });
+
+    $(".mobile-nav .has-children")
+        .children("a")
+        .on("touchstart mousedown", function (event) {
+          event.preventDefault();
+          var selected = $(this);
+          selected
+              .next("ul")
+              .removeClass("is-hidden")
+              .end()
+              .parent(".has-children")
+              .parent("ul")
+              .addClass("move-out");
+          $(".mobile-nav").scrollTop(0);
+        });
+
+    $(".go-back").on("touchstart mousedown", function (event) {
+      event.preventDefault();
+      var selected = $(this);
+      selected
+          .parent("ul")
+          .addClass("is-hidden")
+          .parent(".has-children")
+          .parent("ul")
+          .removeClass("move-out");
+      $(".mobile-nav").scrollTop(0);
+    });
+
+    /*--- Mobile Search Button ---*/
+    $(".search-icon").click(function (e) {
+      $("body").toggleClass("search-open");
+      if ($("body").hasClass("search-open")) {
+        $(".search-box").focus();
+        $("html,body").animate(
+            {
+              scrollTop: 47,
+            },
+            800
+        );
+      }
+      return false;
+    });
+
+    $("#content_mask").click(function (e) {
+      $("body").toggleClass("search-open");
+      $("html,body").animate(
+          {
+            scrollTop: 0,
+          },
+          800
+      );
+      return false;
+    });
+
+    $(".search-box").keyup(function (e) {
+      if (!$(this).val()) {
+        $(".search-cancel").hide();
+        $(".suggestions-list").slideUp(150);
+      } else {
+        $(".search-cancel").show();
+        $(".suggestions-list").slideDown(150);
+      }
+    });
+
+    $(".search-cancel").click(function (e) {
+      $(".search-box").val("").focus();
+      $(".suggestions-list").slideUp(150);
+      $(this).hide();
+    });
+  }
+
+  if ($(".drop-down").length) {
+    // DROPDOWN SETTINGS
+    $(function () {
+      //TOGGLING NESTED ul
+      $(".drop-down .selected a").click(function () {
+        $(".drop-down .options ul").slideDown();
+      });
+
+      //SELECT OPTIONS AND HIDE OPTION AFTER SELECTION
+      $(".drop-down .options ul li a").click(function () {
+        var text = $(this).html();
+        $(".drop-down .selected a span").html(text);
+        $(".drop-down .options ul").slideUp();
+      });
+
+      //HIDE OPTIONS IF CLICKED ANYWHERE ELSE ON PAGE
+      $(document).bind("click", function (e) {
+        var $clicked = $(e.target);
+        if (!$clicked.parents().hasClass("drop-down"))
+          $(".drop-down .options ul").slideUp();
+      });
+    });
+  }
+
+  if ($(".home-cards").length) {
+    if (document.title == "Equity Bank | Home") {
+      $(".eazzy").addClass("eazzy-btn-hover");
+      $(".eazzy-login").stop().slideDown();
+    } else {
+      // $(".eazzy").load(function(){
+      setTimeout(function () {
+        $(".eazzy").addClass("eazzy-btn-hover");
+        $(".eazzy-login").stop().slideDown();
+        // $(".search-bar").addClass("home-search-bar-hover");
+      }, 100);
+      setTimeout(function () {
+        $(".eazzy").removeClass("eazzy-btn-hover");
+        $(".eazzy-login").stop().slideUp();
+        // $(".search-bar").removeClass("home-search-bar-hover");
+      }, 3000);
+      // });
+    }
+  }
+
+  if ($(".eazzy").length) {
+    // EAZZY BUTTON
+    $(function () {
+      //TOGGLING NESTED ul
+      $(".eazzy").hover(
+          function () {
+            $(this).addClass("eazzy-btn-hover");
+            $(".eazzy-login").stop().slideDown();
+            if ($(".home-search-bar").length) {
+              $(".search-bar").addClass("home-search-bar-hover");
+            }
+          },
+          function () {
+            $(this).removeClass("eazzy-btn-hover");
+            $(".eazzy-login").stop().slideUp();
+            if ($(".home-search-bar").length) {
+              $(".search-bar").removeClass("home-search-bar-hover");
+            }
+          }
+      );
+    });
+  }
+
+  if ($(".nav-div").length) {
+    // DASH NAV BUTTON
+    $(function () {
+      //TOGGLING NESTED ul
+      $(".nav-div").hover(function () {
+        $(".dash-dropdown").toggle();
+      });
+    });
+  }
+
+  if ($(".to-top").length) {
+    var totalHeight =
+        document.documentElement.scrollHeight -
+        document.body.parentNode.clientHeight;
+    $(window).scroll(function () {
+      var currentHeight = window.pageYOffset;
+      if (currentHeight < 330) {
+        $(".to-top").hide();
+      } else {
+        $(".to-top").show();
+      }
+    });
+  }
+
+  // if ($('.corporate-sec-2').is(':visible')) {
+  //   alert('df')
+  // }
+
+  if ($(".top-nav-sec").length) {
+    $(window).scroll(function () {
+      var currentHeight = window.pageYOffset;
+      var topArea = document.querySelector(".top-area").offsetHeight;
+
+      // var newMenu = document.querySelector('.top-nav .search-menu');
+
+      var newMenu = document.querySelector(".menu-bar > ul");
+      var menu1 = document.querySelector(".col-menu1");
+      var prevLocation = document.querySelector(
+          ".search-menu .col-wrap .menu-bar"
+      );
+
+      if (currentHeight > topArea) {
+        $(".top-nav-sec").addClass("topnav-fixed");
+
+        // if ($('.withsearch').length) {
+        $(".col-menu1 > ul > li:not(.eazzy):not(.bottomlist)").hide();
+        if (newMenu != null) {
+          // $(menu1).hide().fadeIn(300).prepend(newMenu);
+          $(menu1).css({ position: "relative", opacity: 0, right: "+=100" });
+          $(menu1).animate({ right: 0, opacity: 1 }, 300);
+          $(menu1).prepend(newMenu);
+        }
+        $("li.withsearch").hide();
+        $(".col-menu1 > ul").addClass("ib");
+      } else {
+        $(".top-nav-sec").removeClass("topnav-fixed");
+        $(".col-menu1 > ul > li:not(.eazzy)").show();
+
+        if (currentHeight > topArea) {
+          $(".col-menu1 > ul").hide();
+        }
+        if (document.querySelectorAll(".col-menu1 > ul").length > 1) {
+          var firstUl = document.querySelector(".col-menu1 > ul:first-child");
+          $(prevLocation).append(firstUl);
+          $(".menu-bar > ul").removeClass("ib");
+          // $('.col-menu1 > ul').css('font-family', 'D-DIN');
+          $(".menu-bar > ul").show();
+        }
+        // }
+      }
+    });
+  }
+
+  if ($(".home-stay").length) {
+    var windowHeight = $(window).height();
+
+    var topArea = document.querySelector(".top-area").offsetHeight;
+    var navSec = document.querySelector(".top-nav-sec").offsetHeight;
+    var bannerSec = document.querySelector(".corporate-banner-sec")
+        .offsetHeight;
+    var sec3Sec = document.querySelector(".corporate-sec-3").offsetHeight;
+    var searchMenu = document.querySelector(".search-menu").offsetHeight;
+    if (windowHeight <= topArea + navSec + bannerSec + sec3Sec + searchMenu) {
+      $(".search-menu").addClass("search-menu-fixed");
+      $(".corporate-sec-2").css("padding-top", searchMenu);
+      // console.log(3);
+    }
+
+    $(window).scroll(function () {
+      var currentHeight = window.pageYOffset;
+      if (
+          topArea + navSec + bannerSec + sec3Sec + searchMenu >
+          windowHeight + currentHeight
+      ) {
+        $(".search-menu").addClass("search-menu-fixed");
+        $(".corporate-sec-2").css("padding-top", searchMenu + 15);
+        // $('.corporate-sec-2').css('padding-top','0');
+        // console.log(1);
+      } else {
+        $(".search-menu").removeClass("search-menu-fixed");
+        $(".corporate-sec-2").css("padding-top", "0");
+        // console.log(2);
+      }
+    });
+  }
+
+  if ($(".scroll-to").length) {
+    /*---------- SCROLL TO ----------*/
+    if ($(".tabs-ul").length) {
+      $(".scroll-to").click(function () {
+        var target = $(this).attr("href");
+        var distance =
+            $(".top-nav-sec").outerHeight() +
+            $(".top-area").outerHeight() +
+            $(".tabs-ul").outerHeight();
+        if ($(target).length) {
+          $("html, body").animate(
+              {
+                scrollTop: $(target).offset().top - distance,
+              },
+              1000
+          );
+        }
+        return false;
+      });
+    } else {
+      $(".scroll-to").click(function () {
+        var target = $(this).attr("href");
+        var distance =
+            $(".top-nav-sec").outerHeight() +
+            $(".top-area").outerHeight() +
+            $(".search-menu").outerHeight();
+        if ($(target).length) {
+          $("html, body").animate(
+              {
+                scrollTop: $(target).offset().top - distance,
+              },
+              1000
+          );
+        }
+        return false;
+      });
+    }
+  }
+
+  if ($(".grid").length) {
+    var elem = document.querySelector(".grid");
+    var infScroll = new InfiniteScroll(elem, {
+      // options
+      path: ".pagination__next",
+      append: ".post",
+      history: false,
+    });
+
+    // element argument can be a selector string
+    //   for an individual element
+    var infScroll = new InfiniteScroll(".container", {
+      // options
+    });
+  }
+
+  // LEADERS POPUP
+  if ($('a[data-fancybox="leadership-bod"]').length) {
+    /*---------- LEADERSHIP ----------*/
+    $('[data-fancybox="leadership-bod"]').fancybox({
+      type: "ajax",
+      src: "leadership-bod.html",
+      animationEffect: "fade",
+      transitionEffect: "circular",
+      touch: false,
+      // protect: true
+    });
+  }
+
+  if ($('a[data-fancybox="leadership-senior"]').length) {
+    /*---------- LEADERSHIP ----------*/
+    $('[data-fancybox="leadership-senior"]').fancybox({
+      type: "ajax",
+      src: "leadership-senior.html",
+      animationEffect: "fade",
+      transitionEffect: "circular",
+      touch: false,
+      // protect: true
+    });
+  }
+
+  if ($('a[data-fancybox="leadership"]').length) {
+    /*---------- LEADERSHIP ----------*/
+    $('[data-fancybox="leadership"]').fancybox({
+      touch: false,
+      // protect: true
+    });
+  }
+
+  if ($('a[data-fancybox="gallery"]').length) {
+    /*---------- LEADERSHIP ----------*/
+    $('[data-fancybox="gallery"]').fancybox({
+      type: "ajax",
+      src: "gallery.html",
+      animationEffect: "fade",
+      transitionEffect: "circular",
+      // protect: true,
+      // buttons: true,
+      animationEffect: "fade",
+      preventCaptionOverlap: false,
+      idleTime: false,
+      gutter: 0,
+    });
+    // $('.fancybox-content').css('padding','0');
+  }
+
+  if ($(".breadcrumbs-sec").length) {
+    $(".search-menu").css("box-shadow", "0 2px 2px 0 rgba(193, 190, 193, .32)");
+    $(".search-menu").css("padding-bottom", "20px");
+    $(".search-menu").css("margin-bottom", "0px");
+  }
+
+  // SLIDERS
+  if ($(".carddeck").length) {
+    $(".carddeck.owl-carousel").owlCarousel({
+      loop: false,
+      margin: 20,
+      nav: true,
+      dots: false,
+      // responsiveRefreshRate: true,
+      // // stagePadding: 25,
+      // autoWidth: true,
+      responsive: {
+        0: {
+          items: 1,
+        },
+        600: {
+          items: 2,
+        },
+        1100: {
+          items: 3,
+          margin: 30,
+        },
+        // 1680: {
+        //   items: 4,
+        // },
+      },
+    });
+  }
+
+  if ($(".prodimgs").length) {
+    $('.prodimgs.owl-carousel').owlCarousel({
+      loop:false,
+      margin:10,
+      nav:true,
+      dots:true,
+      autoplay: true,
+      autoplayTimeout:4000,
+      autoplayHoverPause:false,
+      responsive:{
+        0:{
+          items:1
+        },
+      }
+    })
+
+  }
+
+  if ($(".alsolike").length) {
+    $('.alsolike.owl-carousel').owlCarousel({
+      loop:true,
+      margin:10,
+      nav:true,
+      dots:false,
+      autoplay: true,
+      autoplayTimeout:4000,
+      autoplayHoverPause:false,
+      responsive:{
+        0:{
+          items:1
+        },
+        600:{
+          items:2,
+          margin:10
+        },
+        1000:{
+          items:3,
+          margin:20
+        },
+        // 1000:{
+        //     items:4
+        // }
+      }
+    })
+
+  }
+  // if($('.owl-carousel').length) {
+  //   function truncateText(selector, maxLength) {
+  //     var element = document.querySelector('.owl-carousel .card-text'),
+  //         truncated = element.innerText;
+
+  //     if (truncated.length > maxLength) {
+  //         truncated = truncated.substr(0,maxLength) + '...';
+  //     }
+  //     return truncated;
+  // }
+  // //You can then call the function with something like what i have below.
+  // document.querySelector('p').innerText = truncateText('p', 10);
+  // }
+
+  if ($(".share-icons").length) {
+    $(".share-icons.owl-carousel").owlCarousel({
+      loop: false,
+      autoplay: false,
+      margin: 0,
+      nav: true,
+      responsive: {
+        0: {
+          items: 3,
+        },
+        600: {
+          items: 3,
+        },
+        1000: {
+          items: 3,
+        },
+      },
+    });
+  }
+
+  if ($(".card-deck2").length) {
+    $(".card-deck2.owl-carousel").owlCarousel({
+      loop: false,
+      margin: 20,
+      nav: true,
+      responsiveRefreshRate: true,
+      // // stagePadding: 25,
+      // autoWidth: true,
+      responsive: {
+        0: {
+          items: 1,
+        },
+        600: {
+          items: 2,
+        },
+        1100: {
+          items: 4,
+        },
+        1680: {
+          items: 4,
+        },
+      },
+    });
+  }
+
+  if ($(".about-slider").length) {
+    $(".about-slider.owl-carousel").owlCarousel({
+      loop: false,
+      margin: 20,
+      nav: true,
+      responsiveRefreshRate: true,
+      responsive: {
+        0: {
+          items: 1,
+        },
+        600: {
+          items: 3,
+        },
+        1000: {
+          items: 4,
+        },
+      },
+    });
+  }
+
+  if ($(".card-types").length) {
+    // HOMEPAGE CARD DECS
+    $(function () {
+      $(".card-types.owl-carousel").owlCarousel({
+        // stagePadding: 200,
+        loop: true,
+        autoplay: false,
+        margin: 10,
+        nav: true,
+        responsiveRefreshRate: true,
+        responsive: {
+          0: {
+            items: 1,
+            nav: true,
+            margin: 20,
+            // stagePadding: 0
+          },
+          600: {
+            items: 2,
+            margin: 15,
+            // stagePadding: 35
+          },
+          1000: {
+            items: 2.8,
+            margin: 15,
+            // stagePadding: 200
+          },
+        },
+      });
+    });
+  }
+
+  if ($(".card-types2").length) {
+    // HOMEPAGE CARD DECS
+    $(function () {
+      $(".card-types2.owl-carousel").owlCarousel({
+        // stagePadding: 200,
+        loop: false,
+        autoplay: false,
+        margin: 10,
+        nav: true,
+        responsiveRefreshRate: true,
+        responsive: {
+          0: {
+            items: 1,
+            margin: 15,
+            stagePadding: 0,
+          },
+          600: {
+            items: 2.1,
+            margin: 15,
+            stagePadding: 35,
+          },
+          1000: {
+            items: 2.5,
+            margin: 15,
+            stagePadding: 200,
+          },
+          1440: {
+            items: 3.5,
+            margin: 15,
+            stagePadding: 200,
+          },
+        },
+      });
+    });
+  }
+
+  if ($(".equity-cards").length) {
+    // HOMEPAGE CARD DECS
+    $(function () {
+      $(".equity-cards.owl-carousel").owlCarousel({
+        // stagePadding: 200,
+        loop: false,
+        autoplay: false,
+        margin: 10,
+        nav: true,
+        responsiveRefreshRate: true,
+        responsive: {
+          0: {
+            items: 1.1,
+            nav: true,
+            margin: 20,
+            // stagePadding: 0
+          },
+          600: {
+            items: 1.95,
+            margin: 15,
+            stagePadding: 35,
+          },
+          1000: {
+            items: 3.05,
+            margin: 15,
+            // stagePadding: 200
+          },
+          1286: {
+            items: 4.05,
+            margin: 15,
+            // stagePadding: 200
+          },
+        },
+      });
+    });
+  }
+
+  if ($(".eazzy1").length) {
+    // HOMEPAGE CARD DECS
+    $(function () {
+      var owl = $(".eazzy1.owl-carousel");
+      $(".eazzy1.owl-carousel").owlCarousel({
+        // stagePadding: 200,
+        loop: false,
+        autoplay: false,
+        margin: 10,
+        nav: true,
+        responsiveRefreshRate: true,
+        responsive: {
+          0: {
+            items: 1,
+            nav: true,
+            margin: 20,
+            // stagePadding: 0
+          },
+          600: {
+            items: 3.5,
+            margin: 15,
+            // stagePadding: 35
+          },
+          1000: {
+            items: 5.3,
+            margin: 15,
+            // stagePadding: 200
+          },
+          1286: {
+            items: 7,
+            margin: 15,
+            // stagePadding: 200
+          },
+        },
+      });
+      owl.on("mousewheel", ".owl-stage", function (e) {
+        if (e.deltaY > 0) {
+          owl.trigger("next.owl");
+        } else {
+          owl.trigger("prev.owl");
+        }
+        e.preventDefault();
+      });
+    });
+  }
+
+  if ($(".eazzy2").length) {
+    // HOMEPAGE CARD DECS
+    $(function () {
+      $(".eazzy2.owl-carousel").owlCarousel({
+        // stagePadding: 200,
+        loop: false,
+        autoplay: false,
+        margin: 10,
+        nav: true,
+        responsiveRefreshRate: true,
+        responsive: {
+          0: {
+            items: 1,
+            nav: true,
+            margin: 20,
+            // stagePadding: 0
+          },
+          600: {
+            items: 2,
+            margin: 15,
+            // stagePadding: 35
+          },
+          1000: {
+            items: 4.05,
+            margin: 15,
+            // stagePadding: 200
+          },
+          1286: {
+            items: 5,
+            margin: 15,
+            // stagePadding: 200
+          },
+        },
+      });
+    });
+  }
+
+  if ($(".about-slider2").length) {
+    // HOMEPAGE CARD DECS
+    $(function () {
+      $(".about-slider2.owl-carousel").owlCarousel({
+        // stagePadding: 200,
+        loop: false,
+        autoplay: false,
+        margin: 10,
+        nav: true,
+        responsive: {
+          0: {
+            items: 1,
+            margin: 10,
+          },
+          600: {
+            items: 2,
+            margin: 10,
+          },
+          1000: {
+            items: 3,
+            margin: 10,
+          },
+          1286: {
+            items: 4,
+            margin: 15,
+          },
+        },
+      });
+    });
+  }
+
+  if ($(".discover").length) {
+    // HOMEPAGE CARD DECS
+    $(function () {
+      $(".discover.owl-carousel").owlCarousel({
+        // stagePadding: 200,
+        // autoWidth: true,
+        loop: false,
+        autoplay: false,
+        margin: 10,
+        nav: true,
+        responsiveRefreshRate: 0,
+        autoHeight: true,
+        onInitialized: function () {
+          $(".discover .equal-height").matchHeight();
+        },
+        onTranslate: function () {
+          $(".discover .equal-height").matchHeight();
+        },
+        onTranslated: function () {
+          $(".discover .equal-height").matchHeight();
+        },
+        responsive: {
+          0: {
+            items: 1,
+            nav: true,
+            margin: 20,
+            // stagePadding: 0
+          },
+          600: {
+            items: 2,
+            margin: 15,
+            // stagePadding: 35
+          },
+          1000: {
+            items: 3,
+            margin: 15,
+            // stagePadding: 120
+          },
+          1286: {
+            items: 4,
+            margin: 15,
+            // stagePadding: 200
+          },
+        },
+      });
+    });
+  }
+
+  if ($(".discover2").length) {
+    // HOMEPAGE CARD DECS
+    $(function () {
+      $(".discover2.owl-carousel").owlCarousel({
+        // stagePadding: 200,
+        // autoWidth: true,
+        loop: false,
+        autoplay: false,
+        margin: 10,
+        nav: true,
+        responsiveRefreshRate: 0,
+        autoHeight: true,
+        // autoWidth: true,
+        onInitialized: function () {
+          $(".discover .equal-height").matchHeight();
+        },
+        onTranslate: function () {
+          $(".discover .equal-height").matchHeight();
+        },
+        onTranslated: function () {
+          $(".discover .equal-height").matchHeight();
+        },
+        responsive: {
+          0: {
+            items: 1,
+            nav: true,
+            margin: 20,
+            // stagePadding: 0
+          },
+          600: {
+            items: 2,
+            margin: 15,
+            stagePadding: 35,
+          },
+          1000: {
+            items: 3,
+            margin: 15,
+            stagePadding: 120,
+          },
+          1286: {
+            items: 3,
+            margin: 15,
+            stagePadding: 200,
+          },
+        },
+      });
+    });
+  }
+
+  if ($("#stocks-ticker").length) {
+    /*--- NSE Ticker ---*/
+    $("#stocks-ticker").webTicker({
+      duplicate: true,
+      // speed: 100
+    });
+
+    document
+        .querySelectorAll("#stocks-ticker .stat")
+        .forEach(function (element) {
+          let stat = element.innerHTML.trim().slice(1, 2);
+          // alert(stat)
+          if (stat == "+") {
+            element.classList.add("up");
+          } else if (stat == "-") {
+            element.classList.add("down");
+          }
+        });
+  }
+  $(".tabcontent").css("display", "none !important");
+
+  // TAB EFFECTS
+  if ($(".tabs-ul").length) {
+    var tabcontent = document.getElementsByClassName("tabcontent");
+    var personal = document.getElementsByClassName("tabcontent personal");
+    var firstClass = document
+        .querySelector(".tablinks")
+        .getAttribute("data-class");
+    if ($(".photos-tab-active").length) {
+      firstClass = document
+          .querySelector(".photos-tab-active")
+          .getAttribute("data-class");
+      //alert(firstClass)
+      $("." + firstClass).fadeIn();
+    } else {
+      $("." + firstClass).fadeIn();
+    }
+    matchIt();
+
+    // $(tabcontent).css("display", "none");
+
+    $(".exclude:not(.d-block)").change(function () {
+      // alert('tabcontentLoop')
+
+      if (!$(this).hasClass("active")) {
+        var dataClass = $(this).val();
+        var tabcontentLoop = document.querySelectorAll(".tabcontent");
+        $(tabcontent).hide();
+        for (let i = 0; i < tabcontentLoop.length; i++) {
+          const element = tabcontentLoop[i];
+            if ($(element).hasClass(dataClass)) {
+                $(element).removeClass('d-none');
+            $(element).fadeIn();
+            matchIt();
+          }
+        }
+      }
+    });
+
+    $(".tablinks").click(function () {
+      if (!$(this).hasClass("active")) {
+        $(".tablinks.active").removeClass("active");
+        $(this).addClass("active");
+        var dataClass = $(this).attr("data-class");
+        var tabcontentLoop = document.querySelectorAll(".tabcontent");
+
+        $(tabcontent).hide();
+        for (let i = 0; i < tabcontentLoop.length; i++) {
+          const element = tabcontentLoop[i];
+            if ($(element).hasClass(dataClass)) {
+                $(element).removeClass('d-none');
+            $(element).fadeIn();
+            matchIt();
+          }
+        }
+        // $(".",dataClass).show();
+      }
+    });
+
+    if ($("#getInTouchForm").length) {
+      var tabopt = $(".tablinks.active").text().trim();
+
+      $('input[name="elqFormName"]').val("become-an-agent");
+
+      $(".tablinks").click(function () {
+        tabopt = $(".tablinks.active").text().trim();
+        if (tabopt == "Become an Agent") {
+          $('input[name="elqFormName"]').val("become-an-agent");
+        } else if (tabopt == "Become a Merchant") {
+          $('input[name="elqFormName"]').val("become-a-merchant");
+        }
+      });
+    }
+  }
+
+  // // VALIDATION
+  // if ($("form[name='signin']")) {
+  //   // Wait for the DOM to be ready
+  //   $(function () {
+  //     // Initialize form validation on the registration form.
+  //     // It has the name attribute "registration"
+  //     $("form[name='signin']").validate({
+  //       // Specify validation rules
+  //       rules: {
+  //         // The key name on the left side is the name attribute
+  //         // of an input field. Validation rules are defined
+  //         // on the right side
+  //         username: "required",
+  //         password: {
+  //           required: true,
+  //           minlength: 5
+  //         }
+  //       },
+  //       // Specify validation error messages
+  //       messages: {
+  //         firstname: "Please enter your username",
+  //         password: {
+  //           required: "Please provide a password",
+  //           minlength: "Your password must be at least 5 characters long"
+  //         }
+  //       },
+  //       // Make sure the form is submitted to the destination defined
+  //       // in the "action" attribute of the form when valid
+  //       submitHandler: function (form) {
+  //         form.submit();
+  //       }
+  //     });
+  //   });
+  // }
+  // Custom Validation
+  $.validator.addMethod(
+      "mypassword",
+      function (value, element) {
+        // return this.optional(element) || (value.match(/^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})/));
+        // return this.optional(element) || (value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/));
+        return this.optional(element) || value.match(/[0-9]/);
+      },
+      "For security reasons, your password must contain both alphabetic and numeric character."
+  );
+  $.validator.addMethod(
+      "mynumber",
+      function (value, element) {
+        // return this.optional(element) || (value.match(/^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})/));
+        // return this.optional(element) || (value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})/));
+        return (
+            this.optional(element) ||
+            (value.match(/[a-zA-Z]/) && value.match(/[0-9]/))
+        );
+      },
+      "Your phone number must only contain numeric character."
+  );
+  $.validator.addMethod(
+      "onlynums",
+      function (value, element) {
+        return this.optional(element) || value.match(/^[0-9]*$/);
+      },
+      "Must only contain numeric character."
+  );
+  $.validator.addMethod(
+      "myname",
+      function (value, element) {
+        // return this.optional(element) || (value.match(/[a-zA-Z]/));
+        return this.optional(element) || value.match(/^([^0-9|\`|\~|\!|\@|\#|\$|\%|\^|\&|\*|\(|\)|\+|\=|\[|\{|\]|\}|\||\\|\'|\<|\,|\.|\>|\?|\/|\""|\;|\:|\s]*)$/);
+      },
+      "Your name must only contain alphabetic character."
+  );
+  $.validator.addMethod(
+      "valueNotEquals",
+      function (value, element, arg) {
+        return arg !== value;
+      },
+      "Value must not equal arg."
+  );
+  $.validator.addMethod(
+      "myemail",
+      function (value, element) {
+        return (
+            this.optional(element) ||
+            /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/i.test(
+                value
+            )
+        );
+      },
+      "Please enter a valid email address."
+  );
+  if ($("#bidform")) {
+    // Wait for the DOM to be ready
+    $(function () {
+      // Initialize form validation on the registration form.
+      // It has the name attribute "registration"
+      $("#bidform").validate({
+        // Specify validation rules
+        rules: {
+          // The key name on the left side is the name attribute
+          // of an input field. Validation rules are defined
+          // on the right side
+          first_name: {
+            required: true,
+            minlength: 3,
+            maxlength: 26,
+            myname: true,
+          },
+          last_name: {
+            required: true,
+            minlength: 3,
+            maxlength: 26,
+            myname: true,
+          },
+          email_address: {
+            required: true,
+            myemail: true,
+          },
+          phone_number: "required",
+          postal_address: "required",
+          amount: "required",
+          mode_of_payment: "required",
+        },
+        // Specify validation error messages
+        messages: {
+          first_name: {
+            required: "Please enter your first name.",
+            myname: "Your name must only contain alphabetic character.",
+          },
+          last_name: {
+            required: "Please enter your last name.",
+            myname: "Your name must only contain alphabetic character.",
+          },
+          email_address: {
+            required: "Please enter a valid email address.",
+            myemail: "Please enter a valid email address.",
+          },
+          phone_number: "Please enter your phone number",
+          postal_address: "Please enter your postal address",
+          amount: "Please enter your bidding amount",
+          mode_of_payment: "Please select your mode of payment",
+        },
+        // Make sure the form is submitted to the destination defined
+        // in the "action" attribute of the form when valid
+        submitHandler: function (form) {
+          // form.submit();
+          $('#successModal').modal('show');
+        }
+      });
+    });
+  }
+  if ($('form[name="tillnumber"]')) {
+    // Wait for the DOM to be ready
+    $(function () {
+      // e.preventDefault();
+      // Initialize form validation on the registration form.
+      // It has the name attribute "registration"
+      $('form[name="tillnumber"]').validate({
+        // Specify validation rules
+        rules: {
+          // The key name on the left side is the name attribute
+          // of an input field. Validation rules are defined
+          // on the right side
+          firstName: {
+            required: true,
+            minlength: 3,
+            maxlength: 26,
+            myname: true,
+          },
+          lastName: {
+            required: true,
+            minlength: 3,
+            maxlength: 26,
+            myname: true,
+          },
+          emailAddress: {
+            required: true,
+            myemail: true,
+          },
+          mobilePhone: "required",
+          company: "required",
+          currentLocationClosestEquityBankBranch: "required",
+          AreyouaBankCustomer: "required",
+        },
+        // Specify validation error messages
+        messages: {
+          firstName: {
+            required: "Please enter your first name.",
+            myname: "Your name must only contain alphabetic character.",
+          },
+          lastName: {
+            required: "Please enter your last name.",
+            myname: "Your name must only contain alphabetic character.",
+          },
+          emailAddress: {
+            required: "Please enter a valid email address.", 
+            myemail: "Please enter a valid email address.",
+          },
+          mobilePhone: "Please enter your phone number.",
+          company: "Please enter your business name",
+          currentLocationClosestEquityBankBranch: "Please select your business location",
+          AreyouaBankCustomer: "Please choose one of the above",
+        },
+        // Make sure the form is submitted to the destination defined
+        // in the "action" attribute of the form when valid
+        submitHandler: function (form) {
+          var data = new FormData(form);
+                $('#loaders').html('');
+                // alert(ajaxurl);
+                $.ajax({
+                    // action: 'contact_form',
+                    type: 'POST',
+                    url: 'https://s793546030.t.eloqua.com/e/f2',
+                    data: data,
+                    processData: false,
+                    contentType: false,
+                    cache: false,
+                    timeout: 800000,
+                    beforeSend: function() {
+                        $('#getInTouchSubmit').attr("disabled", "disabled");
+                        $('#getInTouchSubmit').css("opacity", ".5");
+                        $('#getInTouchSubmit').html("Please wait");
+                    },
+                    success: function(msg, status, xhr) {
+                      // document.location.href = 'https://s793546030.t.eloqua.com/e/DefaultFormSubmitConfirmation.aspx';
+                      toastr.success('We will get back to you as soon as possible.', 'Your query has been sucessfully submitted!');
+
+                      setTimeout(function () {
+                          window.location.href = document.baseURI + 'success';
+                      }, 2000);
+                      
+                      $('#getInTouchSubmit').html("Done");
+                        // console.log('data ' + msg);
+                        // console.log('status ' + status);
+                        // console.log(xhr);
+                        $('#loaders').html('');
+
+                        if (status == 'success') {
+                            $('#submitform')[0].reset();
+                            $('#loader').html('<span class="alert alert-success">Form data submitted successfully.</span>');
+                        } else {
+                            $('#loader').html('<span class="alert alert-danger">Error ' + msg + '</span>');
+                        }
+                        $('#submitform').css("opacity", "");
+                        $("#submitBtn").removeAttr("disabled");
+                    },
+                    error: function(xhr, status, error) {
+                        console.log('error ' + error);
+                        console.log('status ' + status);
+                        console.log(xhr);
+
+                        $('#loader').html('<span class="alert alert-danger">Some problem occurred, please try again</span>');
+                        console.log(error);
+                    }
+                });
+        }
+      });
+    });
+  }
+
+  // SELECTOR JS
+  var selector = function () {
+    function create_custom_dropdowns() {
+      $("select:not(.exclude)").each(function (i, select) {
+        if (!$(this).next().hasClass("dropdown")) {
+          $(this).after(
+              '<div class="dropdown ' +
+              ($(this).attr("class") || "") +
+              '" tabindex="0"><span class="current"></span><div class="list"><ul></ul></div></div>'
+          );
+          var dropdown = $(this).next();
+          var options = $(select).find("option");
+          var selected = $(this).find("option:selected");
+          dropdown
+              .find(".current")
+              .html(selected.data("display-text") || selected.text());
+          options.each(function (j, o) {
+            var display = $(o).data("display-text") || "";
+            $(dropdown)
+                .find("ul")
+                .append(
+                    '<li class="option ' +
+                    ($(o).is(":selected") ? "selected" : "") +
+                    '" data-value="' +
+                    $(o).val() +
+                    '" data-display-text="' +
+                    display +
+                    '">' +
+                    $(o).text() +
+                    "</li>"
+                );
+          });
+        }
+      });
+    }
+
+    // Event listeners
+
+    // Open/close
+    $(document).on("click", ".dropdown", function (event) {
+      $(".dropdown").not($(this)).removeClass("open");
+      $(this).toggleClass("open");
+      if ($(this).hasClass("open")) {
+        $(this).find(".option").attr("tabindex", 0);
+        $(this).find(".selected").focus();
+      } else {
+        $(this).find(".option").removeAttr("tabindex");
+        $(this).focus();
+      }
+    });
+    // Close when clicking outside
+    $(document).on("click", function (event) {
+      if ($(event.target).closest(".dropdown").length === 0) {
+        $(".dropdown").removeClass("open");
+        $(".dropdown .option").removeAttr("tabindex");
+      }
+      event.stopPropagation();
+    });
+    // Option click
+    $(document).on("click", ".dropdown .option", function (event) {
+      $(this).closest(".list").find(".selected").removeClass("selected");
+      $(this).addClass("selected");
+      var text = $(this).data("display-text") || $(this).text();
+      $(this).closest(".dropdown").find(".current").text(text);
+      $(this)
+          .closest(".dropdown")
+          .prev("select")
+          .val($(this).data("value"))
+          .trigger("change");
+    });
+
+    // Keyboard events
+    $(document).on("keydown", ".dropdown", function (event) {
+      var focused_option = $(
+          $(this).find(".list .option:focus")[0] ||
+          $(this).find(".list .option.selected")[0]
+      );
+      // Space or Enter
+      if (event.keyCode == 32 || event.keyCode == 13) {
+        if ($(this).hasClass("open")) {
+          focused_option.trigger("click");
+        } else {
+          $(this).trigger("click");
+        }
+        return false;
+        // Down
+      } else if (event.keyCode == 40) {
+        if (!$(this).hasClass("open")) {
+          $(this).trigger("click");
+        } else {
+          focused_option.next().focus();
+        }
+        return false;
+        // Up
+      } else if (event.keyCode == 38) {
+        if (!$(this).hasClass("open")) {
+          $(this).trigger("click");
+        } else {
+          var focused_option = $(
+              $(this).find(".list .option:focus")[0] ||
+              $(this).find(".list .option.selected")[0]
+          );
+          focused_option.prev().focus();
+        }
+        return false;
+        // Esc
+      } else if (event.keyCode == 27) {
+        if ($(this).hasClass("open")) {
+          $(this).trigger("click");
+        }
+        return false;
+      }
+    });
+
+    $(document).ready(function () {
+      create_custom_dropdowns();
+    });
+  };
+
+  selector();
+  $('.select2').select2();
+
+  // Placeholders
+  $('.select2[name="category"]').select2({
+    placeholder: "Category",
+    allowClear: false
+  });
+  $('.select2[name="quantity"]').select2({
+    placeholder: "Quantity",
+    allowClear: false
+  });
+  $('.select2[name="minprice"]').select2({
+    placeholder: "Min. Price",
+    allowClear: false
+  });
+  $('.select2[name="maxprice"]').select2({
+    placeholder: "Max. Price",
+    allowClear: false
+  });
+
+  // SELECT BUTTON CHANGE
+  // if ($('select').length) {
+  //   $('select').change(function(){
+  //     alert($(this).val());
+  //   });
+  // }
+
+  if ($(".nextlive").length) {
+    const second = 1000,
+        minute = second * 60,
+        hour = minute * 60,
+        day = hour * 24;
+
+    let countDown = new Date("Sep 4, 2019 12:30:00").getTime(),
+        x = setInterval(function () {
+          let now = new Date().getTime(),
+              distance = countDown - now;
+
+          (document.getElementById("days").innerText = Math.floor(
+              distance / day
+          )),
+              (document.getElementById("hours").innerText = Math.floor(
+                  (distance % day) / hour
+              )),
+              (document.getElementById("minutes").innerText = Math.floor(
+                  (distance % hour) / minute
+              )),
+              (document.getElementById("seconds").innerText = Math.floor(
+                  (distance % minute) / second
+              ));
+
+          //do something later when date is reached
+          if (distance < 0) {
+            (document.getElementById("days").innerText = "0"),
+                (document.getElementById("hours").innerText = "0"),
+                (document.getElementById("minutes").innerText = "0"),
+                (document.getElementById("seconds").innerText = "0");
+          }
+          if (distance < 0 && $("[data-class='livestream']").hasClass("active")) {
+            clearInterval(x);
+            $(".nextlive").slideUp(10);
+            setTimeout(function () {
+              $(".nowplaying").slideDown();
+            }, 1000);
+            setTimeout(function () {
+              $(".nowplaying .vid-link").trigger("click");
+            }, 3000);
+          }
+        }, second);
+  }
+
+  $(".card-img-top").ready(function () {
+    var imgHeight = $(this).height();
+    $(".div-info").css("height", imgHeight);
+    // $('.div-info').css('line-height', imgHeight);
+  });
+
+  // $('[data-toggle="tooltip"]').tooltip();
+
+  /*---------- ACCORDION ----------*/
+  $(".accordion .subsec-title").bind("click", function (e) {
+    if (!$(this).parent("li").hasClass("content-visible")) {
+      $(".accordion li").removeClass("content-visible");
+      $(".accordion .desc").fadeOut(200);
+    }
+    $(this)
+        .next(".desc")
+        .slideToggle(200)
+        .end()
+        .parent("li")
+        .toggleClass("content-visible");
+    e.preventDefault();
+
+    
+    var target = $(this).attr("href");
+    var distance = 
+        $(".top-nav-sec").outerHeight() +
+        $(".top-area").outerHeight() +
+        $(".tabs-ul").outerHeight();
+    if ($(target).length) {
+      $("html, body").animate(
+          {
+            scrollTop: $(target).offset().scrollIntoView() - distance,
+          },
+          1000
+      );
+    }
+    return false;
+  });
+
+
+
+    if ($('.accordion').length) {
+        /*---------- ACCORDION ----------*/
+        $(".accordion .title").bind('click', function(e) {
+            if (!$(this).parent("li").hasClass("content-visible")) {
+                $(".accordion li").removeClass("content-visible");
+                $(".accordion .desc").slideUp(200);
+            }
+            $(this).next('.desc').slideToggle(200).end().parent('li').toggleClass('content-visible');
+            e.preventDefault();
+        });
+    };
+
+
+
+  if ($(".content .contentacc").length) {
+    $(".contentacc").hide();
+    $(".acclink").click(function () {
+      $(this).parent().find(".contentacc").slideToggle();
+    });
+  }
+
+  if ($(".calc-btn").length) {
+    var contact = document.querySelector("#contact").offsetHeight;
+
+    $(".toborder").children().slideUp();
+    $("#contact").slideUp();
+
+    $(".calc-btn").click(function () {
+      $(".toborder").addClass("bordered");
+      $(".toborder").children().slideDown();
+    });
+
+    $(".getloan").click(function () {
+      $("#contact").slideDown();
+
+      $("html, body").animate(
+          {
+            scrollTop: window.pageYOffset + contact,
+          },
+          1000
+      );
+    });
+  }
+  if ($(".calcaccordion").length) {
+    $(".quote .loancalc").fadeOut();
+
+    $(".calcaccordion").click(function () {
+      $(this).toggleClass("dropped");
+
+      if ($(".calcaccordion").hasClass("dropped")) {
+        $(".quote .loancalc").fadeIn(600);
+      } else {
+        $(".quote .loancalc").fadeOut(300);
+      }
+    });
+
+    if ($(".calcaccordion").hasClass("dropped")) {
+      $(".quote .loancalc").fadeIn(600);
+    } else {
+      $(".quote .loancalc").fadeOut(300);
+    }
+  }
+
+  // Expand collapse
+  if ($(".expandcollapse").length) {
+    if ($(window).width() <= 600) {
+      $(".footer").slideUp();
+    } else {
+      $(".footer").slideDown();
+    }
+
+    $(window).on("resize orientationchange", function () {
+      if ($(window).width() <= 600) {
+        $(".footer").slideUp();
+      } else {
+        $(".footer").slideDown();
+      }
+    });
+
+    $(".expandcollapse").click(function () {
+        if ($(this).text() == "Expand" || $(this).text() == "Etendre") {
+          $(".footer-intro").css("padding-bottom", "30px");
+          var attrLang = document.querySelector(".expandcollapse").getAttribute("data-val-collapse");
+          //document.querySelector(".expandcollapse").innerHTML = "Collapse";
+          document.querySelector(".expandcollapse").innerHTML = attrLang;
+        $(this).removeClass("expandme");
+        $(this).addClass("collapseme");
+        $(".footer").slideDown();
+      } else {
+          //document.querySelector(".expandcollapse").innerHTML = "Expand";
+            var attrLang = document.querySelector(".expandcollapse").getAttribute("data-val-expand");
+          //document.querySelector(".expandcollapse").innerHTML = "Collapse";
+          document.querySelector(".expandcollapse").innerHTML = attrLang;
+        $(this).removeClass("collapseme");
+        $(this).addClass("expandme");
+        $(".footer").slideUp();
+        $(".footer-intro").css("padding-bottom", "0px");
+      }
+    });
+  }
+
+  matchIt();
+
+  // VALIDATION
+  // Wait for the DOM to be ready
+  // $(function () {
+  //     // Initialize form validation on the registration form.
+  //     // It has the name attribute "registration"
+  //     $("#calcform").validate({
+  //         // Specify validation rules
+  //         rules: {
+  //             // The key name on the left side is the name attribute
+  //             // of an input field. Validation rules are defined
+  //             // on the right side
+  //             amount: "required",
+  //             duration: "required"
+  //         },
+  //         // Specify validation error messages
+  //         messages: {
+  //             amount: "Please enter a valid amount",
+  //             duration: "Please enter a valid duration"
+  //         },
+  //         // Make sure the form is submitted to the destination defined
+  //         // in the "action" attribute of the form when valid
+  //         submitHandler: function (form) {
+  //             form.submit();
+  //         }
+  //     });
+  // });
+
+  function goBack() {
+    window.history.back();
+  }
+});
+
+// COPYLINK
+if ($('button[title="Click to copy this link."]')) {
+  $('button[title="Click to copy this link."]').click(function(){
+    var copyText = $(this).parent().parent().find('input');
+
+    /* Select the text field */
+    copyText.select();
+    // copyText.setSelectionRange(0, 99999); /*For mobile devices*/
+
+    /* Copy the text inside the text field */
+    document.execCommand("Copy");
+
+    /* Alert the copied text */
+
+    setTimeout(function() {
+      $('.copy-link .alert-success').slideDown();
+    }, 10);
+    setTimeout(function() {
+      $('.copy-link .alert-success').slideUp();
+    }, 4000);
+  })
+
+  // Get Parameters
+  //   if (window.location.href.slice(window.location.href.indexOf('?')+1).length) {
+  //     alert(true)
+  //   } else {
+  //     alert(false)
+  //   }
+}
+
+if ($('button[title="Cliquez pour copier ce lien."]')) {
+    $('button[title="Cliquez pour copier ce lien."]').click(function () {
+        var copyText = $(this).parent().parent().find('input');
+
+        /* Select the text field */
+        copyText.select();
+        // copyText.setSelectionRange(0, 99999); /*For mobile devices*/
+
+        /* Copy the text inside the text field */
+        document.execCommand("Copy");
+
+        /* Alert the copied text */
+
+        setTimeout(function () {
+            $('.copy-link .alert-success').slideDown();
+        }, 10);
+        setTimeout(function () {
+            $('.copy-link .alert-success').slideUp();
+        }, 4000);
+    })
+
+    // Get Parameters
+    //   if (window.location.href.slice(window.location.href.indexOf('?')+1).length) {
+    //     alert(true)
+    //   } else {
+    //     alert(false)
+    //   }
+}
+
+//Google Analytics
+(function (i, s, o, g, r, a, m) {
+    i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+        (i[r].q = i[r].q || []).push(arguments)
+    }, i[r].l = 1 * new Date(); a = s.createElement(o),
+        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+})(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+
+//ga('create', 'UA-199920334-2', 'auto');
+ga('create', 'UA-199920334-2', {
+    cookieFlags: 'max-age=7200;secure;httponly;samesite=strict'
+});
+
+ga('send', 'pageview');
+
+////Eloqua
+var _elqQ = _elqQ || [];
+_elqQ.push(['elqSetSiteId', '793546030']);
+_elqQ.push(['elqTrackPageView']);
+
+(function () {
+    function async_load() {
+        var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true;
+        s.src = '//img04.en25.com/i/elqCfg.min.js';
+        var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x);
+    }
+    if (window.addEventListener) window.addEventListener('DOMContentLoaded', async_load, false);
+    else if (window.attachEvent) window.attachEvent('onload', async_load);
+})();
+
+// function copyLink() {
+//   /* Get the text field */
+//   var copyText = document.getElementById("inputLink");
+
+//   /* Select the text field */
+//   copyText.select();
+//   copyText.setSelectionRange(0, 99999); /*For mobile devices*/
+
+//   /* Copy the text inside the text field */
+//   document.execCommand("Copy");
+
+//   /* Alert the copied text */
+
+//   setTimeout(function () {
+//     $(".copy-link .alert-success").slideDown();
+//   }, 10);
+//   setTimeout(function () {
+//     $(".copy-link .alert-success").slideUp();
+//   }, 4000);
+// }

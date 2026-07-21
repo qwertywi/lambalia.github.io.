@@ -1,0 +1,59 @@
+@font-face {
+    font-family: 'D-DIN';
+    src: url('./D-DIN.woff2') format('woff2'), url('./D-DIN.woff') format('woff'), url('./D-DIN.ttf') format('ttf');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'D-DIN';
+    src: url('./D-DIN.woff2') format('woff2'), url('./D-DIN.woff') format('woff'), url('./D-DIN.ttf') format('ttf');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'D-DIN';
+    src: url('./D-DIN.woff2') format('woff2'), url('./D-DIN.woff') format('woff'), url('./D-DIN.ttf') format('ttf');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'D-DINExp-Bold';
+    src: url('./D-DINExp-Bold.woff2') format('woff2'), url('./D-DINExp-Bold.woff') format('woff'), url('./D-DINExp-Bold.ttf') format('ttf');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'D-DIN';
+    src: url('./D-DIN.woff2') format('woff2'), url('./D-DIN.woff') format('woff'), url('./D-DIN.ttf') format('ttf');
+    font-weight: 300;
+    font-style: normal;
+}
+
+
+/* fallback */
+@font-face {
+    font-family: 'Material Icons';
+    font-style: normal;
+    font-weight: 400;
+    src: url(https://fonts.gstatic.com/s/materialicons/v48/flUhRq6tzZclQEJ-Vdg-IuiaDsNc.woff2) format('woff2');
+  }
+  
+  .material-icons {
+    font-family: 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }

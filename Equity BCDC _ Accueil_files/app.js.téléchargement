@@ -1,0 +1,152 @@
+$(document).ready(function() {
+
+
+    $("a.leadership_fancy").fancybox({
+        'hideOnContentClick': true
+    });
+    
+    //filter by year
+
+    $('.year_filter').on('change', function () {
+
+        var year = $(this).val();
+
+        var quarter = $('.quarter_filter').val();
+
+        var filter = '.'+year;
+
+        //alert(filter);
+        var parent = $('.docs-holder');
+
+        var press_releases_parent = $('.releases-holder');
+
+
+        parent.isotope({
+            filter: '.'+year,
+            originLeft: true,
+            containerStyle: null,
+            transitionDuration: '0.0s',
+            originTop: true
+        });
+
+        press_releases_parent.isotope({
+            filter: '.'+year,
+            originLeft: false,
+            containerStyle: null,
+            transitionDuration: '0.0s',
+            originTop: false
+        });
+
+        parent.css('height','unset');
+
+        $(document.body).find(filter).each(function () {
+            $(this).css('position','relative');
+            $(this).css('left',0);
+            $(this).css({'top':'0px'});
+        });
+
+        $(document.body).find(parent).each(function () {
+            if ( !$(this).data('isotope').filteredItems.length ) {
+
+                var doc_title = $(this).parents().children('.title-div').children('.doc-type-title').text();
+
+
+                $(this).children('.no-results-div').text('No '+doc_title+' Found for the Year '+ year).show();
+            }
+            else if ( $(this).data('isotope').filteredItems.length > 0 ) {
+
+                $(this).children('.no-results-div').hide();
+
+            }
+        })
+
+        $(document.body).find(press_releases_parent).each(function () {
+            if ( !$(this).data('isotope').filteredItems.length ) {
+
+                $(this).children('.no-release-results-div').text('No Press releases Found for the Year '+ year).show();
+            }
+            else if ( $(this).data('isotope').filteredItems.length > 0 ) {
+
+                $(this).children('.no-release-results-div').hide();
+            }
+        });
+
+    });
+
+    //filter by year + quarter
+
+    $('.quarter_filter').on('change', function () {
+
+        var year = $('.year_filter').val();
+
+        var quarter = $(this).val();
+
+
+        $('.docs-holder').isotope({
+            filter: '.'+year+'-'+quarter,
+            originLeft: false,
+            containerStyle: null,
+            transitionDuration: '0.0s',
+            originTop: false
+        });
+
+        $('.releases-holder').isotope({
+            filter: '.'+year+'-'+quarter,
+            originLeft: false,
+            containerStyle: null,
+            transitionDuration: '0.0s',
+            originTop: false
+        });
+
+        $('.docs-holder').css('height','unset');
+
+        filter = '.'+year+'-'+quarter,
+
+
+        $(filter).css('position','relative');
+
+        $(document.body).find('.docs-holder').each(function () {
+            if ( !$(this).data('isotope').filteredItems.length ) {
+
+                var doc_title = $(this).parents().children('.title-div').children('.doc-type-title').text();
+
+                // alert(doc_title);
+
+                if(doc_title==='Annual Reports')
+                {
+                    $(this).children('.no-results-div').text('No '+doc_title+' Found for the Year '+ year).show();
+
+                }else
+                {
+                    $(this).children('.no-results-div').text('No '+doc_title+' Found for the Year '+ year+' , '+quarter).show();
+
+                }
+
+            }
+            else if ( $(this).data('isotope').filteredItems.length > 0 ) {
+
+                $(this).children('.no-results-div').hide();
+
+            }
+        })
+
+        $(document.body).find('.releases-holder').each(function () {
+            if ( !$(this).data('isotope').filteredItems.length ) {
+
+                    $(this).children('.no-release-results-div').text('No Press Releases Found for Year '+ year+' , '+quarter).show();
+
+
+            }
+            else if ( $(this).data('isotope').filteredItems.length > 0 ) {
+
+                $(this).children('.no-release-results-div').hide();
+
+            }
+        })
+
+
+
+
+    });
+
+});

@@ -1,0 +1,654 @@
+
+<!-- saved from url=(0014)about:internet -->
+<html lang="fr" class="oj-agent-os-windows oj-agent-browser-chrome"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>body.oit-frame{height:100%;margin:0;overflow:hidden;padding:0;width:100%}.oit-offscreen{height:1px;overflow:hidden;position:absolute;top:0}html:not([dir=rtl]) .oit-offscreen{left:-10000px}html[dir=rtl] .oit-offscreen{right:-10000px}
+</style><link href="./theme.css" rel="stylesheet" type="text/css" id="oit-theme"><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="https://equity-bcdc.widget.custhelp.com/s/oit/latest/inlays/oracle/chat-embedded/inlay.js" src="./inlay.js.téléchargement"></script><style type="text/css">oit-wc-oracle-ui-form:not(.oj-complete) {
+  visibility: hidden; }
+
+oit-wc-oracle-ui-form .oj-formlayout-max-cols-1 .oj-form:not(.oj-formlayout-form-across) {
+  display: block; }
+oit-wc-oracle-ui-form-special-fields:not(.oj-complete) {
+  visibility: hidden; }
+oit-wc-oit-chat-bubble:not(.oj-complete) {
+  visibility: hidden; }
+oit-wc-oit-overlay:not(.oj-complete) {
+  visibility: hidden; }
+/**
+ * oj-dialog styles must be outside of the inlay tag as OJET creates dialogs directly in the body
+ */
+.oj-dialog {
+  width: 87%; }
+  .oj-dialog .oj-dialog-footer {
+    flex-wrap: wrap; }
+
+/* Common */
+inlay-oracle-chat-embedded {
+  /********************************** COMMON **********************************/
+  /********************************** LAUNCH **********************************/
+  /******************************** TRANSCRIPT ********************************/
+  /* Common */
+  /* Header */
+  /* Body */
+  /* Footer */ }
+  inlay-oracle-chat-embedded:not(.oj-complete) {
+    visibility: hidden; }
+  inlay-oracle-chat-embedded .oit-inlay-header {
+    justify-content: space-around; }
+  inlay-oracle-chat-embedded .oj-inputdate,
+  inlay-oracle-chat-embedded .oj-inputdatetime,
+  inlay-oracle-chat-embedded .oj-inputnumber,
+  inlay-oracle-chat-embedded .oj-radioset,
+  inlay-oracle-chat-embedded .oj-inputtext,
+  inlay-oracle-chat-embedded .oj-combobox,
+  inlay-oracle-chat-embedded .oj-textarea,
+  inlay-oracle-chat-embedded .oj-tree-view {
+    max-width: none !important; }
+  inlay-oracle-chat-embedded .screen-launch .oit-inlay-body {
+    overflow-y: auto; }
+    inlay-oracle-chat-embedded .screen-launch .oit-inlay-body .launch-form-header,
+    inlay-oracle-chat-embedded .screen-launch .oit-inlay-body .launch-form-footer {
+      font-size: smaller;
+      margin-bottom: 0.5em; }
+  inlay-oracle-chat-embedded .screen-transcript {
+    display: flex;
+    flex-direction: column; }
+    inlay-oracle-chat-embedded .screen-transcript .oit-inlay-header,
+    inlay-oracle-chat-embedded .screen-transcript .oit-inlay-status,
+    inlay-oracle-chat-embedded .screen-transcript .oit-inlay-footer {
+      flex-shrink: 0; }
+    inlay-oracle-chat-embedded .screen-transcript .oit-inlay-body {
+      flex-grow: 1;
+      word-wrap: break-word; }
+    inlay-oracle-chat-embedded .screen-transcript .oit-inlay-footer .oj-button-jqui,
+    inlay-oracle-chat-embedded .screen-transcript .oit-inlay-footer .oj-button-button {
+      border-radius: 15px; }
+  inlay-oracle-chat-embedded .transcript-datetime {
+    padding-bottom: 0.5em;
+    text-align: center; }
+  inlay-oracle-chat-embedded .chat-message-not-sent {
+    float: right;
+    padding: 0.7rem 0.1rem; }
+  inlay-oracle-chat-embedded .agent-activity {
+    margin-bottom: 0.5rem;
+    text-align: left; }
+  inlay-oracle-chat-embedded .message-actions {
+    display: flex; }
+    inlay-oracle-chat-embedded .message-actions oj-button {
+      flex-shrink: 0; }
+    inlay-oracle-chat-embedded .message-actions span[slot=startIcon] {
+      width: 1.1em; }
+  inlay-oracle-chat-embedded .chat-send-form-message {
+    flex-grow: 1;
+    overflow-x: hidden; }
+    inlay-oracle-chat-embedded .chat-send-form-message textarea {
+      min-height: 2.1rem; }
+
+/* Mobile */
+body[data-oit-mode=fullscreen] inlay-oracle-chat-embedded .screen-launch,
+body[data-oit-mode=fullscreen] inlay-oracle-chat-embedded .screen-searching,
+body[data-oit-mode=fullscreen] inlay-oracle-chat-embedded .screen-transcript {
+  display: flex;
+  flex-direction: column;
+  height: 100%; }
+
+/* Desktop */
+body:not([data-oit-mode=fullscreen]) inlay-oracle-chat-embedded .screen-launch .oit-inlay-body {
+  max-height: 325px; }
+
+body:not([data-oit-mode=fullscreen]) inlay-oracle-chat-embedded .screen-transcript {
+  height: 100%; }
+
+/* LTR/RTL */
+html:not([dir=rtl]) inlay-oracle-chat-embedded .chat-send-form-message {
+  margin-right: 0.6rem; }
+
+html[dir=rtl] inlay-oracle-chat-embedded .chat-send-form-message {
+  margin-left: 0.6rem; }
+
+/* Video-Inlay */
+inlay-oracle-chat-video .oit-inlay {
+  border-radius: 0; }
+
+/* Print */
+@media print {
+  inlay-oracle-chat-embedded .oit-chat-bubble-actions,
+  inlay-oracle-chat-embedded .oit-inlay-header {
+    display: none; }
+  inlay-oracle-chat-embedded .oit-inlay {
+    height: auto !important; }
+  inlay-oracle-chat-embedded .screen-transcript {
+    display: block;
+    height: auto !important; }
+  inlay-oracle-chat-embedded .oit-inlay-body {
+    overflow: visible; }
+  inlay-oracle-chat-embedded .oit-chat-bubble-agent {
+    background-color: #efefef; }
+  inlay-oracle-chat-embedded .oit-chat-bubble-user {
+    background-color: #fff;
+    text-align: right; }
+  inlay-oracle-chat-embedded .oit-chat-bubble-user .oit-chat-bubble-name,
+  inlay-oracle-chat-embedded .oit-chat-bubble-user .oit-chat-bubble-message,
+  inlay-oracle-chat-embedded .oit-chat-bubble-agent .oit-chat-bubble-name,
+  inlay-oracle-chat-embedded .oit-chat-bubble-agent .oit-chat-bubble-message,
+  inlay-oracle-chat-embedded .oit-chat-bubble-confirmation .oit-chat-bubble-name,
+  inlay-oracle-chat-embedded .oit-chat-bubble-confirmation .oit-chat-bubble-message,
+  inlay-oracle-chat-embedded .oit-chat-bubble-error .oit-chat-bubble-name,
+  inlay-oracle-chat-embedded .oit-chat-bubble-error .oit-chat-bubble-message,
+  inlay-oracle-chat-embedded .oit-chat-bubble-info .oit-chat-bubble-name,
+  inlay-oracle-chat-embedded .oit-chat-bubble-info .oit-chat-bubble-message,
+  inlay-oracle-chat-embedded .oit-chat-bubble-warning .oit-chat-bubble-name,
+  inlay-oracle-chat-embedded .oit-chat-bubble-warning .oit-chat-bubble-message {
+    color: #000;
+    display: block; } }
+</style><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="https://equity-bcdc.widget.custhelp.com/s/oit/latest/common/v0/common.js" src="./common(1).js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ojtranslations/nls/fr/ojtranslations" src="./ojtranslations.js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="oit-inlay-oracle-chat-embedded/resources/nls/fr/strings" src="./strings.js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="oit-inlay-oracle-chat-embedded/resources/nls/root/strings" src="./strings(1).js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="oit-wc-oracle-ui-form-special-fields/resources/nls/fr/strings" src="./strings(2).js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="oit-wc-oracle-ui-form-special-fields/resources/nls/root/strings" src="./strings(3).js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="oit-wc-oracle-ui-form/resources/nls/fr/strings" src="./strings(4).js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="oit-wc-oracle-ui-form/resources/nls/root/strings" src="./strings(5).js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="oit-wc-oit-chat-bubble/resources/nls/root/strings" src="./strings(6).js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="oit-wc-oit-overlay/resources/nls/root/strings" src="./strings(7).js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ojtranslations/nls/fr/localeElements" src="./localeElements.js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ojtranslations/nls/fr/timezoneData" src="./timezoneData.js.téléchargement"></script><script type="text/javascript" charset="utf-8" async="" data-requirecontext="_" data-requiremodule="ojs/ojdatetimepicker" src="./bundle-optional-fields.js.téléchargement"></script></head><body class="oit-frame" data-oit-mode="overlay-br-min" data-oit-height="auto"><inlay-oracle-chat-embedded id="chatInlay" class="inlay oj-complete" site-url="equity-bcdc.widget.custhelp.com" file-upload-enabled="true" post-chat-print-transcript-enabled="false" launch-form-fields="[ {&quot;name&quot;: &quot;FIRST_NAME&quot;, &quot;value&quot;: &quot;&quot;}, {&quot;name&quot;: &quot;LAST_NAME&quot;,&quot;value&quot;: &quot;&quot;}, {&quot;name&quot;: &quot;EMAIL&quot;,&quot;required&quot;:true, &quot;value&quot;: &quot;&quot;},{&quot;name&quot;: &quot;c$mobile_phone&quot;,&quot;required&quot;:true,&quot;value&quot;: &quot;&quot;},{&quot;name&quot;: &quot;c$is_diaspora_customer&quot;, &quot;required&quot;:true}]" oit-isolated="true" oit-status="loaded" oit-url="https://equity-bcdc.widget.custhelp.com/s/oit/latest/inlays/oracle/chat-embedded"><div class="oit-inlay">
+
+  <!------------------------------------ HEADER TITLE TEMPLATES ----------------------------------->
+  <script type="text/html" id="header_title_template">
+    <!-- ko template: { name: 'header_title_icon_template' } --><!-- /ko -->
+    <!-- ko template: { name: 'header_title_text_template' } --><!-- /ko -->
+  </script>
+
+  <script type="text/html" id="header_title_icon_template">
+    <!-- ko if: $properties.titleIconEnabled -->
+    <!-- ko if: $properties.titleIconUrl -->
+    <img alt="" class="oit-inlay-header-title-icon"
+      data-bind="attr: { src: $properties.titleIconUrl }">
+    <!-- /ko -->
+    <!-- ko ifnot: $properties.titleIconUrl -->
+    <span class="oit-inlay-header-title-icon" aria-hidden="true"
+      data-bind="html: RESOURCE.FA_COMMENT_O">
+    </span>
+    <!-- /ko -->
+    <!-- /ko -->
+  </script>
+
+  <script type="text/html" id="header_title_text_template">
+    <span class="oit-inlay-header-title-text" data-bind="
+      attr: { 'aria-label': strings.maximizeAriaLabel },
+      text: strings.title,
+    "></span>
+  </script>
+
+  <!------------------------------------ MINIMIZED ------------------------------------>
+
+  <div class="screen-minimized" data-bind="
+    attr: { &#39;aria-label&#39;: strings.maximizeAriaLabel },
+    visible: minimized,
+  " aria-label="Le service de discussion en direct est disponible. Appuyez sur Entrée pour agrandir la fenêtre de discussion.">
+    <div class="oit-inlay-header" data-bind="click: maximizeChatWindow.bind($data, false)">
+      <a id="title-link" href="https://equitygroupholdings.com/cd/#" class="oit-inlay-header-title" data-bind="
+        attr: { &#39;aria-label&#39;: strings.maximizeAriaLabel }
+      " aria-label="Le service de discussion en direct est disponible. Appuyez sur Entrée pour agrandir la fenêtre de discussion.">
+        <!-- ko template: { name: 'header_title_icon_template' } -->
+    <!-- ko if: $properties.titleIconEnabled -->
+    <!-- ko if: $properties.titleIconUrl --><!-- /ko -->
+    <!-- ko ifnot: $properties.titleIconUrl -->
+    <span class="oit-inlay-header-title-icon" aria-hidden="true" data-bind="html: RESOURCE.FA_COMMENT_O"><svg class="fa fa-comment-o" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M896 384q-204 0-381.5 69.5t-282 187.5-104.5 255q0 112 71.5 213.5t201.5 175.5l87 50-27 96q-24 91-70 172 152-63 275-171l43-38 57 6q69 8 130 8 204 0 381.5-69.5t282-187.5 104.5-255-104.5-255-282-187.5-381.5-69.5zm896 512q0 174-120 321.5t-326 233-450 85.5q-70 0-145-8-198 175-460 242-49 14-114 22h-5q-15 0-27-10.5t-16-27.5v-1q-3-4-.5-12t2-10 4.5-9.5l6-9 7-8.5 8-9q7-8 31-34.5t34.5-38 31-39.5 32.5-51 27-59 26-76q-157-89-247.5-220t-90.5-281q0-174 120-321.5t326-233 450-85.5 450 85.5 326 233 120 321.5z"></path>
+</svg>
+</span>
+    <!-- /ko -->
+    <!-- /ko -->
+  <!-- /ko -->
+        <span class="oit-inlay-header-title-text" data-bind="
+          text: strings.title,
+          visible: strings.title,
+        ">Discussion en direct</span>
+        <span class="oit-inlay-header-title-badge" data-bind="
+          text: unreadMessagesCount(),
+          visible: (unreadMessagesCount() &gt; 0),
+        " style="display: none;">0</span>
+      </a>
+    </div>
+  </div>
+
+  <!------------------------------------ OFFER ------------------------------------>
+
+  <div class="screen-offer" data-bind="visible: showScreenOffer" style="display: none;">
+    <div class="oit-inlay-header">
+      <span class="oit-inlay-header-title">
+        <!-- ko template: { name: 'header_title_template' } -->
+    <!-- ko template: { name: 'header_title_icon_template' } -->
+    <!-- ko if: $properties.titleIconEnabled -->
+    <!-- ko if: $properties.titleIconUrl --><!-- /ko -->
+    <!-- ko ifnot: $properties.titleIconUrl -->
+    <span class="oit-inlay-header-title-icon" aria-hidden="true" data-bind="html: RESOURCE.FA_COMMENT_O"><svg class="fa fa-comment-o" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M896 384q-204 0-381.5 69.5t-282 187.5-104.5 255q0 112 71.5 213.5t201.5 175.5l87 50-27 96q-24 91-70 172 152-63 275-171l43-38 57 6q69 8 130 8 204 0 381.5-69.5t282-187.5 104.5-255-104.5-255-282-187.5-381.5-69.5zm896 512q0 174-120 321.5t-326 233-450 85.5q-70 0-145-8-198 175-460 242-49 14-114 22h-5q-15 0-27-10.5t-16-27.5v-1q-3-4-.5-12t2-10 4.5-9.5l6-9 7-8.5 8-9q7-8 31-34.5t34.5-38 31-39.5 32.5-51 27-59 26-76q-157-89-247.5-220t-90.5-281q0-174 120-321.5t326-233 450-85.5 450 85.5 326 233 120 321.5z"></path>
+</svg>
+</span>
+    <!-- /ko -->
+    <!-- /ko -->
+  <!-- /ko -->
+    <!-- ko template: { name: 'header_title_text_template' } -->
+    <span class="oit-inlay-header-title-text" data-bind="
+      attr: { &#39;aria-label&#39;: strings.maximizeAriaLabel },
+      text: strings.title,
+    " aria-label="Le service de discussion en direct est disponible. Appuyez sur Entrée pour agrandir la fenêtre de discussion.">Discussion en direct</span>
+  <!-- /ko -->
+  <!-- /ko -->
+      </span>
+    </div>
+
+    <div class="oit-inlay-body" data-bind="text: strings.offerMessage">Voulez-vous ouvrir une session de discussion ?</div>
+
+    <div class="oit-inlay-footer">
+      <oj-button class="oj-button-primary oit-button-text-line-clamp-2 oj-button oj-button-full-chrome oj-button-text-only oj-enabled oj-default oj-complete" on-oj-action="{{ offerConfirm }}" :title="[[ strings.offerConfirmText ]]" title="Oui"><button class="oj-button-button" aria-labelledby="_oj4|text"><div class="oj-button-label"><span class="oj-button-text" id="_oj4|text"><span data-bind="text: strings.offerConfirmText" class="">Oui</span></span></div></button></oj-button>
+      <oj-button class="oit-button-text-line-clamp-2 oj-button oj-button-full-chrome oj-button-text-only oj-enabled oj-default oj-complete" on-oj-action="{{ offerCancel }}" :title="[[ strings.offerCancelText ]]" title="Non"><button class="oj-button-button" aria-labelledby="_oj5|text"><div class="oj-button-label"><span class="oj-button-text" id="_oj5|text"><span data-bind="text: strings.offerCancelText" class="">Non</span></span></div></button></oj-button>
+    </div>
+  </div>
+
+  <!------------------------------------ LAUNCH ------------------------------------>
+
+  <div class="screen-launch" aria-live="assertive" data-bind="
+    attr: { &#39;aria-label&#39;: strings.launchFormAriaLabel },
+    visible: showScreenLaunch,
+  " aria-label="Discussion en direct. Renseignez le formulaire ci-dessous pour entrer en contact avec un agent physique." style="display: none;">
+
+    <!-- HEADER -->
+    <div class="oit-inlay-header" aria-live="assertive">
+      <span class="oit-inlay-header-title">
+        <!-- ko template: { name: 'header_title_template' } -->
+    <!-- ko template: { name: 'header_title_icon_template' } -->
+    <!-- ko if: $properties.titleIconEnabled -->
+    <!-- ko if: $properties.titleIconUrl --><!-- /ko -->
+    <!-- ko ifnot: $properties.titleIconUrl -->
+    <span class="oit-inlay-header-title-icon" aria-hidden="true" data-bind="html: RESOURCE.FA_COMMENT_O"><svg class="fa fa-comment-o" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M896 384q-204 0-381.5 69.5t-282 187.5-104.5 255q0 112 71.5 213.5t201.5 175.5l87 50-27 96q-24 91-70 172 152-63 275-171l43-38 57 6q69 8 130 8 204 0 381.5-69.5t282-187.5 104.5-255-104.5-255-282-187.5-381.5-69.5zm896 512q0 174-120 321.5t-326 233-450 85.5q-70 0-145-8-198 175-460 242-49 14-114 22h-5q-15 0-27-10.5t-16-27.5v-1q-3-4-.5-12t2-10 4.5-9.5l6-9 7-8.5 8-9q7-8 31-34.5t34.5-38 31-39.5 32.5-51 27-59 26-76q-157-89-247.5-220t-90.5-281q0-174 120-321.5t326-233 450-85.5 450 85.5 326 233 120 321.5z"></path>
+</svg>
+</span>
+    <!-- /ko -->
+    <!-- /ko -->
+  <!-- /ko -->
+    <!-- ko template: { name: 'header_title_text_template' } -->
+    <span class="oit-inlay-header-title-text" data-bind="
+      attr: { &#39;aria-label&#39;: strings.maximizeAriaLabel },
+      text: strings.title,
+    " aria-label="Le service de discussion en direct est disponible. Appuyez sur Entrée pour agrandir la fenêtre de discussion.">Discussion en direct</span>
+  <!-- /ko -->
+  <!-- /ko -->
+      </span>
+
+      <span class="oit-inlay-header-actions" aria-live="assertive">
+        <button class="oit-inlay-header-actions-minimize" data-bind="
+          attr: { title: strings.minimizeTooltip },
+          click: minimizeChatWindow,
+          html: RESOURCE.FA_COMPRESS,
+        " title="Réduire"><svg class="fa fa-compress" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M896 960v448q0 26-19 45t-45 19-45-19l-144-144-332 332q-10 10-23 10t-23-10l-114-114q-10-10-10-23t10-23l332-332-144-144q-19-19-19-45t19-45 45-19h448q26 0 45 19t19 45zm755-672q0 13-10 23l-332 332 144 144q19 19 19 45t-19 45-45 19h-448q-26 0-45-19t-19-45v-448q0-26 19-45t45-19 45 19l144 144 332-332q10-10 23-10t23 10l114 114q10 10 10 23z"></path>
+</svg>
+</button>
+      </span>
+    </div>
+
+    <!-- BODY -->
+    <div class="oit-inlay-body">
+      <!-- ko if: launchFormHeaderText --><!--/ko-->
+
+      <oj-validation-group id="launch-form-tracker" valid="{{ launchFormValid }}" class="oj-validation-group oj-complete"><div data-oj-context="">
+        <oit-wc-oracle-ui-form-special-fields id="oit-wc-oracle-ui-form-special-fields" data-bind="event: { keyup: onLaunchFormKeyPress }" field-models="{{ launchFormFields }}" resource-type="incidents" resource-visibility="chatDisplay" run-state="{{ runStateUiFormSpecialFields }}" site-api="[[ props.siteUrl ]]" class="oj-complete"><oit-wc-oracle-ui-form id="oit-wc-oracle-ui-form" field-models="{{ props.fieldModels }}" run-state="{{ runStateUiForm }}" site-api="[[ props.siteApi ]]" class="oj-complete"><div>
+  <!-- ko if: loading() --><!-- /ko -->
+  <oj-form-layout class="oj-form-layout oj-complete oj-formlayout-max-cols-1"><div class="oj-form oj-enabled oj-efficient oj-form-cols" data-oj-context="" data-oj-internal="" data-oj-formlayout-bonus-dom="" style="column-count: 1;">
+    <!-- ko if: props.fieldModels && fieldsAreReadyToLoad(props.fieldModels) -->
+    <!-- ko foreach: props.fieldModels -->
+    <!-- ko if: $data.hasOwnProperty('class') && !$data.hidden -->
+    <div data-oj-formlayout-bonus-dom="" data-oj-internal="" class="oj-flex"><div data-oj-formlayout-bonus-dom="" data-oj-internal="" class="oj-flex-item" style="flex: 1 1 100%; width: 100%; max-width: 100%;"><oj-label for="{{ $data.class }}" show-required="{{ $data.required }}" class="oj-label oj-component oj-inputtext-label oj-complete" id="ui-id-2" data-oj-input-id="launch-form-first-name|input"><div class="oj-label-group"><label data-oj-internal="" id="ui-id-2|label" class="oj-component-initnode" for="launch-form-first-name|input">
+      <!--ko text: $data.label -->Prénom<!--/ko-->
+    </label></div></oj-label><oj-input-text help.instruction="[[ $data.hint ]]" :id="[[ $data.class ]]" :required="[[$data.required]]" display-options.validator-hint="none" validators="{{ $data.fieldValidator }}" value="{{ $data.fieldValue }}" id="launch-form-first-name" class="oj-inputtext oj-form-control oj-component oj-text-field oj-has-no-value oj-complete" labelled-by="ui-id-2"><div role="presentation" class="oj-text-field-container"><div class="oj-text-field-middle"><input data-oj-internal="" type="text" class="oj-inputtext-input oj-text-field-input oj-component-initnode" placeholder="" id="launch-form-first-name|input">
+      </input></div></div></oj-input-text></div></div>
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.MENU'--><!--ko if:$data.dataType === $parent.DATA_TYPES.MENU--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.RADIO'--><!--ko if:$data.dataType === $parent.DATA_TYPES.RADIO--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.INTEGER'--><!--ko if:$data.dataType === $parent.DATA_TYPES.INTEGER--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.DATETIME'--><!--ko if:$data.dataType === $parent.DATA_TYPES.DATETIME--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TEXTINPUT'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TEXTINPUT-->
+      
+    <!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TEXTAREA'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TEXTAREA--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.DATE'--><!--ko if:$data.dataType === $parent.DATA_TYPES.DATE--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TREE_SELECTOR'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TREE_SELECTOR--><!--/ko--><!--/oj-bind-if-->
+    <!-- /ko -->
+    
+    <!-- ko if: $data.hasOwnProperty('class') && !$data.hidden -->
+    <div data-oj-formlayout-bonus-dom="" data-oj-internal="" class="oj-flex"><div data-oj-formlayout-bonus-dom="" data-oj-internal="" class="oj-flex-item" style="flex: 1 1 100%; width: 100%; max-width: 100%;"><oj-label for="{{ $data.class }}" show-required="{{ $data.required }}" class="oj-label oj-component oj-inputtext-label oj-complete" id="ui-id-3" data-oj-input-id="launch-form-last-name|input"><div class="oj-label-group"><label data-oj-internal="" id="ui-id-3|label" class="oj-component-initnode" for="launch-form-last-name|input">
+      <!--ko text: $data.label -->Nom<!--/ko-->
+    </label></div></oj-label><oj-input-text help.instruction="[[ $data.hint ]]" :id="[[ $data.class ]]" :required="[[$data.required]]" display-options.validator-hint="none" validators="{{ $data.fieldValidator }}" value="{{ $data.fieldValue }}" id="launch-form-last-name" class="oj-inputtext oj-form-control oj-component oj-text-field oj-has-no-value oj-complete" labelled-by="ui-id-3"><div role="presentation" class="oj-text-field-container"><div class="oj-text-field-middle"><input data-oj-internal="" type="text" class="oj-inputtext-input oj-text-field-input oj-component-initnode" placeholder="" id="launch-form-last-name|input">
+      </input></div></div></oj-input-text></div></div>
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.MENU'--><!--ko if:$data.dataType === $parent.DATA_TYPES.MENU--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.RADIO'--><!--ko if:$data.dataType === $parent.DATA_TYPES.RADIO--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.INTEGER'--><!--ko if:$data.dataType === $parent.DATA_TYPES.INTEGER--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.DATETIME'--><!--ko if:$data.dataType === $parent.DATA_TYPES.DATETIME--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TEXTINPUT'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TEXTINPUT-->
+      
+    <!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TEXTAREA'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TEXTAREA--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.DATE'--><!--ko if:$data.dataType === $parent.DATA_TYPES.DATE--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TREE_SELECTOR'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TREE_SELECTOR--><!--/ko--><!--/oj-bind-if-->
+    <!-- /ko -->
+    
+    <!-- ko if: $data.hasOwnProperty('class') && !$data.hidden -->
+    <div data-oj-formlayout-bonus-dom="" data-oj-internal="" class="oj-flex"><div data-oj-formlayout-bonus-dom="" data-oj-internal="" class="oj-flex-item" style="flex: 1 1 100%; width: 100%; max-width: 100%;"><oj-label for="{{ $data.class }}" show-required="{{ $data.required }}" class="oj-label oj-component oj-inputtext-label oj-complete" id="ui-id-4" data-oj-input-id="launch-form-email|input"><div class="oj-label-group"><span id="ui-id-4|label_requiredIcon"><span class="oj-label-required-icon oj-component-icon" role="img" title="Obligatoire" aria-label="Obligatoire"></span></span><label data-oj-internal="" id="ui-id-4|label" class="oj-component-initnode" for="launch-form-email|input">
+      <!--ko text: $data.label -->Adresse électronique<!--/ko-->
+    </label></div></oj-label><oj-input-text help.instruction="[[ $data.hint ]]" :id="[[ $data.class ]]" :required="[[$data.required]]" display-options.validator-hint="none" validators="{{ $data.fieldValidator }}" value="{{ $data.fieldValue }}" id="launch-form-email" required="true" class="oj-inputtext oj-form-control oj-component oj-text-field oj-has-no-value oj-required oj-complete" labelled-by="ui-id-4"><div role="presentation" class="oj-text-field-container"><div class="oj-text-field-middle"><input data-oj-internal="" type="text" class="oj-inputtext-input oj-text-field-input oj-component-initnode" placeholder="" aria-required="true" id="launch-form-email|input">
+      </input></div></div></oj-input-text></div></div>
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.MENU'--><!--ko if:$data.dataType === $parent.DATA_TYPES.MENU--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.RADIO'--><!--ko if:$data.dataType === $parent.DATA_TYPES.RADIO--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.INTEGER'--><!--ko if:$data.dataType === $parent.DATA_TYPES.INTEGER--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.DATETIME'--><!--ko if:$data.dataType === $parent.DATA_TYPES.DATETIME--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TEXTINPUT'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TEXTINPUT-->
+      
+    <!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TEXTAREA'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TEXTAREA--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.DATE'--><!--ko if:$data.dataType === $parent.DATA_TYPES.DATE--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TREE_SELECTOR'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TREE_SELECTOR--><!--/ko--><!--/oj-bind-if-->
+    <!-- /ko -->
+    
+    <!-- ko if: $data.hasOwnProperty('class') && !$data.hidden -->
+    <div data-oj-formlayout-bonus-dom="" data-oj-internal="" class="oj-flex"><div data-oj-formlayout-bonus-dom="" data-oj-internal="" class="oj-flex-item" style="flex: 1 1 100%; width: 100%; max-width: 100%;"><oj-label for="{{ $data.class }}" show-required="{{ $data.required }}" class="oj-label oj-component oj-inputtext-label oj-complete" id="ui-id-5" data-oj-input-id="custom-field-mobile_phone|input"><div class="oj-label-group"><span id="ui-id-5|label_requiredIcon"><span class="oj-label-required-icon oj-component-icon" role="img" title="Obligatoire" aria-label="Obligatoire"></span></span><label data-oj-internal="" id="ui-id-5|label" class="oj-component-initnode" for="custom-field-mobile_phone|input">
+      <!--ko text: $data.label -->Numéro de téléphone<!--/ko-->
+    </label></div></oj-label><oj-input-text help.instruction="[[ $data.hint ]]" :id="[[ $data.class ]]" :required="[[$data.required]]" display-options.validator-hint="none" validators="{{ $data.fieldValidator }}" value="{{ $data.fieldValue }}" id="custom-field-mobile_phone" required="true" class="oj-inputtext oj-form-control oj-component oj-text-field oj-has-no-value oj-required oj-complete" labelled-by="ui-id-5"><div role="presentation" class="oj-text-field-container"><div class="oj-text-field-middle"><input data-oj-internal="" type="text" class="oj-inputtext-input oj-text-field-input oj-component-initnode" placeholder="" aria-required="true" id="custom-field-mobile_phone|input">
+      </input></div></div></oj-input-text></div></div>
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.MENU'--><!--ko if:$data.dataType === $parent.DATA_TYPES.MENU--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.RADIO'--><!--ko if:$data.dataType === $parent.DATA_TYPES.RADIO--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.INTEGER'--><!--ko if:$data.dataType === $parent.DATA_TYPES.INTEGER--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.DATETIME'--><!--ko if:$data.dataType === $parent.DATA_TYPES.DATETIME--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TEXTINPUT'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TEXTINPUT-->
+      
+    <!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TEXTAREA'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TEXTAREA--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.DATE'--><!--ko if:$data.dataType === $parent.DATA_TYPES.DATE--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TREE_SELECTOR'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TREE_SELECTOR--><!--/ko--><!--/oj-bind-if-->
+    <!-- /ko -->
+    
+    <!-- ko if: $data.hasOwnProperty('class') && !$data.hidden -->
+    <div data-oj-formlayout-bonus-dom="" data-oj-internal="" class="oj-flex"><div data-oj-formlayout-bonus-dom="" data-oj-internal="" class="oj-flex-item" style="flex: 1 1 100%; width: 100%; max-width: 100%;"><oj-label for="{{ $data.class }}" show-required="{{ $data.required }}" class="oj-label oj-component oj-complete oj-radioset-label" id="ui-id-6" data-oj-set-id="custom-field-is_diaspora_customer"><div class="oj-label-group"><span id="ui-id-6|label_requiredIcon"><span class="oj-label-required-icon oj-component-icon" role="img" title="Obligatoire" aria-label="Obligatoire"></span></span><label data-oj-internal="" id="ui-id-6|label" class="oj-component-initnode">
+      <!--ko text: $data.label -->Diaspora Customer<!--/ko-->
+    </label></div></oj-label><oj-radioset :id="[[ $data.class ]]" :required="{{ $data.required }}" value="{{ $data.fieldValue }}" id="custom-field-is_diaspora_customer" required="true" described-by="ui-id-6|label_requiredIcon" labelled-by="ui-id-6" class="oj-radioset oj-component oj-choice-direction-column oj-required oj-form-control oj-has-no-value oj-component-initnode oj-complete" role="radiogroup" aria-labelledby="ui-id-6|label"><div class="oj-radioset-wrapper oj-form-control-container">
+        <!--oj-bind-for-each data='[[ $data.optionValues ]]'--><!--ko _ojBindForEach_:{data: $data.optionValues }-->
+            <span class="oj-choice-item oj-enabled"><span class="oj-radiocheckbox-icon oj-component-icon"><input type="radio" value="1" id="ui-id-7|rb" tabindex="0" data-oj-option-id="ui-id-7" name="custom-field-is_diaspora_customer" class="oj-radio oj-component oj-enabled oj-component-initnode" data-oj-internal="" aria-describedby="ui-id-6|label_requiredIcon" placeholder=""></span><label for="ui-id-7|rb" class="oj-radio-label oj-enabled"><span class="oj-radiocheckbox-label-text"><oj-option value="[[ $current.data.value ]]" class="oj-complete" id="ui-id-7">
+              <!--oj-bind-text value='[[ $current.data.label ]]'--><!--ko text: $current.data.label --><!--/ko--><!--/oj-bind-text-->
+            Oui</oj-option></span></label></span>
+          
+            <span class="oj-choice-item oj-enabled"><span class="oj-radiocheckbox-icon oj-component-icon"><input type="radio" value="0" id="ui-id-8|rb" tabindex="0" data-oj-option-id="ui-id-8" name="custom-field-is_diaspora_customer" class="oj-radio oj-component oj-enabled oj-component-initnode" data-oj-internal="" aria-describedby="ui-id-6|label_requiredIcon"></span><label for="ui-id-8|rb" class="oj-radio-label oj-enabled"><span class="oj-radiocheckbox-label-text"><oj-option value="[[ $current.data.value ]]" class="oj-complete" id="ui-id-8">
+              <!--oj-bind-text value='[[ $current.data.label ]]'--><!--ko text: $current.data.label --><!--/ko--><!--/oj-bind-text-->
+            Non</oj-option></span></label></span>
+          <!--/ko--><!--/oj-bind-for-each-->
+      </div></oj-radioset></div></div>
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.MENU'--><!--ko if:$data.dataType === $parent.DATA_TYPES.MENU--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.RADIO'--><!--ko if:$data.dataType === $parent.DATA_TYPES.RADIO-->
+      
+    <!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.INTEGER'--><!--ko if:$data.dataType === $parent.DATA_TYPES.INTEGER--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.DATETIME'--><!--ko if:$data.dataType === $parent.DATA_TYPES.DATETIME--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TEXTINPUT'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TEXTINPUT--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TEXTAREA'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TEXTAREA--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.DATE'--><!--ko if:$data.dataType === $parent.DATA_TYPES.DATE--><!--/ko--><!--/oj-bind-if-->
+    <!--oj-bind-if test='$data.dataType === $parent.DATA_TYPES.TREE_SELECTOR'--><!--ko if:$data.dataType === $parent.DATA_TYPES.TREE_SELECTOR--><!--/ko--><!--/oj-bind-if-->
+    <!-- /ko -->
+    <!-- /ko -->
+    <!-- /ko -->
+  </div></oj-form-layout>
+</div>
+<div data-bind="_ojNodeStorage_" class="oj-subtree-hidden" style="display: none;"></div></oit-wc-oracle-ui-form>
+<div data-bind="_ojNodeStorage_" class="oj-subtree-hidden" style="display: none;"></div></oit-wc-oracle-ui-form-special-fields>
+      </div></oj-validation-group>
+
+      <!-- ko if: launchFormFooterText --><!-- /ko -->
+    </div>
+
+    <!-- FOOTER -->
+    <div class="oit-inlay-footer">
+      <oj-button class="oj-button-primary oit-button-text-line-clamp-2 oj-button oj-button-full-chrome oj-button-text-only oj-enabled oj-default oj-complete" disabled="[[ submitButtonDisabled() ]]" on-oj-action="[[ submitChatLaunchForm ]]" :title="[[ strings.launchFormSubmitText ]]" title="Lancer la discussion"><button class="oj-button-button" aria-labelledby="_oj6|text"><div class="oj-button-label"><span class="oj-button-text" id="_oj6|text">Lancer la discussion</span></div></button></oj-button>
+    </div>
+  </div>
+
+  <!------------------------------------ SEARCHING ------------------------------------>
+
+  <div class="screen-searching" aria-live="assertive" data-bind="visible: showScreenSearching" style="display: none;">
+
+    <!-- HEADER -->
+    <div class="oit-inlay-header">
+      <span class="oit-inlay-header-title">
+        <!-- ko template: { name: 'header_title_template' } -->
+    <!-- ko template: { name: 'header_title_icon_template' } -->
+    <!-- ko if: $properties.titleIconEnabled -->
+    <!-- ko if: $properties.titleIconUrl --><!-- /ko -->
+    <!-- ko ifnot: $properties.titleIconUrl -->
+    <span class="oit-inlay-header-title-icon" aria-hidden="true" data-bind="html: RESOURCE.FA_COMMENT_O"><svg class="fa fa-comment-o" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M896 384q-204 0-381.5 69.5t-282 187.5-104.5 255q0 112 71.5 213.5t201.5 175.5l87 50-27 96q-24 91-70 172 152-63 275-171l43-38 57 6q69 8 130 8 204 0 381.5-69.5t282-187.5 104.5-255-104.5-255-282-187.5-381.5-69.5zm896 512q0 174-120 321.5t-326 233-450 85.5q-70 0-145-8-198 175-460 242-49 14-114 22h-5q-15 0-27-10.5t-16-27.5v-1q-3-4-.5-12t2-10 4.5-9.5l6-9 7-8.5 8-9q7-8 31-34.5t34.5-38 31-39.5 32.5-51 27-59 26-76q-157-89-247.5-220t-90.5-281q0-174 120-321.5t326-233 450-85.5 450 85.5 326 233 120 321.5z"></path>
+</svg>
+</span>
+    <!-- /ko -->
+    <!-- /ko -->
+  <!-- /ko -->
+    <!-- ko template: { name: 'header_title_text_template' } -->
+    <span class="oit-inlay-header-title-text" data-bind="
+      attr: { &#39;aria-label&#39;: strings.maximizeAriaLabel },
+      text: strings.title,
+    " aria-label="Le service de discussion en direct est disponible. Appuyez sur Entrée pour agrandir la fenêtre de discussion.">Discussion en direct</span>
+  <!-- /ko -->
+  <!-- /ko -->
+      </span>
+
+      <span class="oit-inlay-header-actions">
+        <button class="oit-inlay-header-actions-minimize" data-bind="
+          attr: {
+            &#39;aria-label&#39;: strings.minimizeAriaLabel,
+            &#39;title&#39;: strings.minimizeTooltip,
+          },
+          click: minimizeChatWindow,
+          html: RESOURCE.FA_COMPRESS,
+        " aria-label="Appuyez sur Entrée pour réduire la fenêtre de discussion." title="Réduire"><svg class="fa fa-compress" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M896 960v448q0 26-19 45t-45 19-45-19l-144-144-332 332q-10 10-23 10t-23-10l-114-114q-10-10-10-23t10-23l332-332-144-144q-19-19-19-45t19-45 45-19h448q26 0 45 19t19 45zm755-672q0 13-10 23l-332 332 144 144q19 19 19 45t-19 45-45 19h-448q-26 0-45-19t-19-45v-448q0-26 19-45t45-19 45 19l144 144 332-332q10-10 23-10t23 10l114 114q10 10 10 23z"></path>
+</svg>
+</button>
+
+        <button class="oit-inlay-header-actions-close" data-bind="
+          attr: { title: closeTooltip },
+          click: closeChat,
+          html: RESOURCE.FA_TIMES,
+          visible: showSearchingCloseButton,
+        " title="Fermer" style="display: none;"><svg class="fa fa-times" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z"></path>
+</svg>
+</button>
+      </span>
+    </div>
+
+    <!-- PROGRESS -->
+
+    <!-- ko if: showLoadingSearching --><!-- /ko -->
+
+    <!-- STATUS -->
+
+    <!-- ko if: statusSearching --><!-- /ko -->
+
+    <!-- BODY / ALERT -->
+
+    <!-- ko if: alertSearching --><!-- /ko -->
+
+  </div>
+
+  <!------------------------------------ TRANSCRIPT ------------------------------------>
+
+  <div class="screen-transcript" aria-live="assertive" data-bind="
+    event: {
+      dragenter: showFileDragOverlay,
+      dragleave: removeFileDragOverlay,
+      dragover: allowFileDrop,
+      drop: handleFileDrop,
+    },
+    visible: showScreenTranscript,
+  " style="display: none;">
+
+    <!-- HEADER -->
+    <div class="oit-inlay-header">
+      <span class="oit-inlay-header-title">
+        <!-- ko template: { name: 'header_title_template' } -->
+    <!-- ko template: { name: 'header_title_icon_template' } -->
+    <!-- ko if: $properties.titleIconEnabled -->
+    <!-- ko if: $properties.titleIconUrl --><!-- /ko -->
+    <!-- ko ifnot: $properties.titleIconUrl -->
+    <span class="oit-inlay-header-title-icon" aria-hidden="true" data-bind="html: RESOURCE.FA_COMMENT_O"><svg class="fa fa-comment-o" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M896 384q-204 0-381.5 69.5t-282 187.5-104.5 255q0 112 71.5 213.5t201.5 175.5l87 50-27 96q-24 91-70 172 152-63 275-171l43-38 57 6q69 8 130 8 204 0 381.5-69.5t282-187.5 104.5-255-104.5-255-282-187.5-381.5-69.5zm896 512q0 174-120 321.5t-326 233-450 85.5q-70 0-145-8-198 175-460 242-49 14-114 22h-5q-15 0-27-10.5t-16-27.5v-1q-3-4-.5-12t2-10 4.5-9.5l6-9 7-8.5 8-9q7-8 31-34.5t34.5-38 31-39.5 32.5-51 27-59 26-76q-157-89-247.5-220t-90.5-281q0-174 120-321.5t326-233 450-85.5 450 85.5 326 233 120 321.5z"></path>
+</svg>
+</span>
+    <!-- /ko -->
+    <!-- /ko -->
+  <!-- /ko -->
+    <!-- ko template: { name: 'header_title_text_template' } -->
+    <span class="oit-inlay-header-title-text" data-bind="
+      attr: { &#39;aria-label&#39;: strings.maximizeAriaLabel },
+      text: strings.title,
+    " aria-label="Le service de discussion en direct est disponible. Appuyez sur Entrée pour agrandir la fenêtre de discussion.">Discussion en direct</span>
+  <!-- /ko -->
+  <!-- /ko -->
+      </span>
+
+      <span class="oit-inlay-header-actions">
+        <button class="off-the-record-disable" data-bind="
+          attr: { title: strings.offTheRecordDisableTooltip },
+          click: toggleOffRecord,
+          html: RESOURCE.FA_LOCK,
+          visible: showOffTheRecord() &amp;&amp; isOffTheRecord(),
+        " title="Désactiver le mode OTR" style="display: none;"><svg class="fa fa-lock" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M640 768h512v-192q0-106-75-181t-181-75-181 75-75 181v192zm832 96v576q0 40-28 68t-68 28h-960q-40 0-68-28t-28-68v-576q0-40 28-68t68-28h32v-192q0-184 132-316t316-132 316 132 132 316v192h32q40 0 68 28t28 68z"></path>
+</svg>
+</button>
+
+        <button class="off-the-record-enable" data-bind="
+          attr: { title: strings.offTheRecordEnableTooltip },
+          click: toggleOffRecord,
+          html: RESOURCE.FA_UNLOCK,
+          visible: showOffTheRecord() &amp;&amp; !isOffTheRecord(),
+        " title="Activer le mode OTR" style="display: none;"><svg class="fa fa-unlock" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M1728 576v256q0 26-19 45t-45 19h-64q-26 0-45-19t-19-45v-256q0-106-75-181t-181-75-181 75-75 181v192h96q40 0 68 28t28 68v576q0 40-28 68t-68 28h-960q-40 0-68-28t-28-68v-576q0-40 28-68t68-28h672v-192q0-185 131.5-316.5t316.5-131.5 316.5 131.5 131.5 316.5z"></path>
+</svg>
+</button>
+
+        <button class="audio-mute" data-bind="
+          attr: { title: strings.audioMuteTooltip },
+          click: toggleMute,
+          html: RESOURCE.FA_VOLUME_UP,
+          visible: showAudio() &amp;&amp; !isMuted(),
+        " title="Désactiver le son" style="display: none;"><svg class="fa fa-volume-up" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M832 352v1088q0 26-19 45t-45 19-45-19l-333-333h-262q-26 0-45-19t-19-45v-384q0-26 19-45t45-19h262l333-333q19-19 45-19t45 19 19 45zm384 544q0 76-42.5 141.5t-112.5 93.5q-10 5-25 5-26 0-45-18.5t-19-45.5q0-21 12-35.5t29-25 34-23 29-36 12-56.5-12-56.5-29-36-34-23-29-25-12-35.5q0-27 19-45.5t45-18.5q15 0 25 5 70 27 112.5 93t42.5 142zm256 0q0 153-85 282.5t-225 188.5q-13 5-25 5-27 0-46-19t-19-45q0-39 39-59 56-29 76-44 74-54 115.5-135.5t41.5-173.5-41.5-173.5-115.5-135.5q-20-15-76-44-39-20-39-59 0-26 19-45t45-19q13 0 26 5 140 59 225 188.5t85 282.5zm256 0q0 230-127 422.5t-338 283.5q-13 5-26 5-26 0-45-19t-19-45q0-36 39-59 7-4 22.5-10.5t22.5-10.5q46-25 82-51 123-91 192-227t69-289-69-289-192-227q-36-26-82-51-7-4-22.5-10.5t-22.5-10.5q-39-23-39-59 0-26 19-45t45-19q13 0 26 5 211 91 338 283.5t127 422.5z"></path>
+</svg>
+</button>
+
+        <button class="audio-ummute" data-bind="
+          attr: { title: strings.audioUnmuteTooltip },
+          click: toggleMute,
+          html: RESOURCE.FA_VOLUME_DOWN,
+          visible: showAudio() &amp;&amp; isMuted(),
+        " title="Activer le son" style="display: none;"><svg class="fa fa-volume-down" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M1088 352v1088q0 26-19 45t-45 19-45-19l-333-333h-262q-26 0-45-19t-19-45v-384q0-26 19-45t45-19h262l333-333q19-19 45-19t45 19 19 45zm384 544q0 76-42.5 141.5t-112.5 93.5q-10 5-25 5-26 0-45-18.5t-19-45.5q0-21 12-35.5t29-25 34-23 29-36 12-56.5-12-56.5-29-36-34-23-29-25-12-35.5q0-27 19-45.5t45-18.5q15 0 25 5 70 27 112.5 93t42.5 142z"></path>
+</svg>
+</button>
+
+        <button class="oit-inlay-header-actions-minimize" data-bind="
+          attr: {
+            &#39;aria-label&#39;: strings.minimizeAriaLabel,
+            &#39;title&#39;: strings.minimizeTooltip,
+          },
+          click: minimizeChatWindow,
+          html: RESOURCE.FA_COMPRESS,
+          visible: showMinimizeTranscript(),
+        " aria-label="Appuyez sur Entrée pour réduire la fenêtre de discussion." title="Réduire" style="display: none;"><svg class="fa fa-compress" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M896 960v448q0 26-19 45t-45 19-45-19l-144-144-332 332q-10 10-23 10t-23-10l-114-114q-10-10-10-23t10-23l332-332-144-144q-19-19-19-45t19-45 45-19h448q26 0 45 19t19 45zm755-672q0 13-10 23l-332 332 144 144q19 19 19 45t-19 45-45 19h-448q-26 0-45-19t-19-45v-448q0-26 19-45t45-19 45 19l144 144 332-332q10-10 23-10t23 10l114 114q10 10 10 23z"></path>
+</svg>
+</button>
+
+        <button class="oit-inlay-header-actions-close" data-bind="
+          attr: { title: closeTooltip },
+          click: closeChat,
+          html: RESOURCE.FA_TIMES,
+        " title="Fermer"><svg class="fa fa-times" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z"></path>
+</svg>
+</button>
+      </span>
+    </div>
+
+    <!-- PROGRESS -->
+
+    <!-- ko if: showLoadingTranscript --><!-- /ko -->
+
+    <!-- STATUS -->
+
+    <!-- ko with: statusTranscript --><!-- /ko -->
+
+    <div id="oit-chat-livelook" data-bind="oitLazy: true, visible: showLivelook" style="display: none;">
+      <inlay-oracle-chat-livelook class="inlay" config-chat-pool-id="{{ poolId }}" run-state="{{ runStateLivelook }}" video-height="194" video-width="290" id="video1">
+      </inlay-oracle-chat-livelook>
+    </div>
+
+    <!-- BODY -->
+    <div class="oit-inlay-body" aria-live="assertive">
+      <div class="transcript-datetime oj-typography-body-sm oj-text-color-secondary" data-bind="text: dateValue"></div>
+
+      <div class="transcript-message-container" data-bind="foreach: messages" tabindex="0"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="oit-inlay-footer" data-bind="visible: showMessageBox" style="display: none;">
+      <div class="agent-activity" aria-live="assertive" data-bind="
+        text: agentActivityMessage,
+        visible: showAgentActivity &amp;&amp; agentActivityMessage
+      " style="display: none;"></div>
+
+      <div class="message-actions">
+        <!-- ko if: isAndroid --><!-- /ko -->
+        <!-- ko ifnot: isAndroid -->
+        <oj-text-area class="chat-send-form-message oj-textarea oj-form-control oj-component oj-text-field oj-has-no-value oj-complete" raw-value="{{ endUser.message }}" value="{{ endUser.message }}" max-rows="5" rows="1" placeholder="{{ strings.chatSendFormMessagePlaceholder }}" data-bind="
+            attr: {
+              &#39;aria-label&#39;: strings.chatSendFormMessageAriaLabel
+            },
+            event: {
+              focus: onTextAreaFocus,
+              keyup: onTextAreaKeyPress,
+            },
+          " id="ui-id-1"><div role="presentation" class="oj-text-field-container" style="resize: none;"><div class="oj-text-field-middle"><textarea data-oj-internal="" aria-label="Nouveau message de discussion" rows="1" class="oj-textarea-input oj-text-field-input oj-component-initnode" placeholder="Saisissez votre message..." id="ui-id-1|input" style="height: 29.8px;">
+        </textarea></div></div></oj-text-area>
+        <!-- /ko -->
+
+        <oj-button class="chat-send-form-submit oj-button-primary oj-button oj-button-full-chrome oj-button-icon-only oj-enabled oj-default oj-complete" display="icons" data-bind="click: postMessage" title="Envoyer le message"><button class="oj-button-button" aria-labelledby="_oj7|text"><div class="oj-button-label"><span class="oj-button-icon oj-start"><span slot="startIcon" data-bind="html: RESOURCE.FA_PAPER_PLANE" class=""><svg class="fa fa-paper-plane" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M1764 11q33 24 27 64l-256 1536q-5 29-32 45-14 8-31 8-11 0-24-5l-453-185-242 295q-18 23-49 23-13 0-22-4-19-7-30.5-23.5t-11.5-36.5v-349l864-1059-1069 925-395-162q-37-14-40-55-2-40 32-59l1664-960q15-9 32-9 20 0 36 11z"></path>
+</svg>
+</span></span><span class="oj-button-text oj-helper-hidden-accessible" id="_oj7|text"><span data-bind="text: strings.chatSendFormSubmitTooltip" class="">Envoyer le message</span></span></div></button></oj-button>
+
+        <!--oj-bind-if test='[[ showFileUploadButton ]]'--><!--ko if: showFileUploadButton -->
+          <oj-file-picker class="oj-sm-margin-1x-start oj-filepicker-custom oj-filepicker oj-complete" accept="[[ props.fileUploadValidTypes ]]" selection-mode="single" on-oj-select="[[ uploadFile ]]" on-oj-invalid-select="[[ uploadFileSelectInvalidHandler ]]"><div class="oj-filepicker-container" aria-label="Add Files." role="button"><oj-button slot="trigger" display="icons" class="oj-button-primary oj-button oj-button-full-chrome oj-button-icon-only oj-enabled oj-default oj-complete" title="Charger le fichier"><button class="oj-button-button" aria-labelledby="_oj8|text"><div class="oj-button-label"><span class="oj-button-icon oj-start"><span slot="startIcon" data-bind="html: RESOURCE.FA_UPLOAD" class=""><svg class="fa fa-upload" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M1344 1472q0-26-19-45t-45-19-45 19-19 45 19 45 45 19 45-19 19-45zm256 0q0-26-19-45t-45-19-45 19-19 45 19 45 45 19 45-19 19-45zm128-224v320q0 40-28 68t-68 28h-1472q-40 0-68-28t-28-68v-320q0-40 28-68t68-28h427q21 56 70.5 92t110.5 36h256q61 0 110.5-36t70.5-92h427q40 0 68 28t28 68zm-325-648q-17 40-59 40h-256v448q0 26-19 45t-45 19h-256q-26 0-45-19t-19-45v-448h-256q-42 0-59-40-17-39 14-69l448-448q18-19 45-19t45 19l448 448q31 30 14 69z"></path>
+</svg>
+</span></span><span class="oj-button-text oj-helper-hidden-accessible" id="_oj8|text"><span data-bind="text: strings.fileUploadSelectFileTooltip" class="">Charger le fichier</span></span></div></button></oj-button></div></oj-file-picker>
+        <!--/ko--><!--/oj-bind-if-->
+
+        <!--oj-bind-if test='[[ isFileUploadInProgress ]]'--><!--ko if: isFileUploadInProgress --><!--/ko--><!--/oj-bind-if-->
+      </div>
+    </div>
+  </div>
+
+  <!------------------------------------ COMMON ----------------------------------->
+
+  <!-- Aria Alert -->
+  <span role="alert" class="oj-helper-hidden-accessible" data-bind="text: ariaAlertText">Réduite</span>
+
+  <!-- File Overlay -->
+
+  <oit-wc-oit-overlay class="oit-wc oj-complete" id="oit-wc-oit-overlay" data-bind="visible: showOverlay" icon-name="upload" label-text="[[ strings.fileUploadMessageDragOverlay ]]" style="display: none;"><div class="oit-overlay">
+  <!-- ko if: iconHtml -->
+  <span class="oit-overlay-icon" data-bind="html: iconHtml"><svg class="fa fa-upload" width="16" height="16" viewBox="0 0 1792 1792">
+  <path d="M1344 1472q0-26-19-45t-45-19-45 19-19 45 19 45 45 19 45-19 19-45zm256 0q0-26-19-45t-45-19-45 19-19 45 19 45 45 19 45-19 19-45zm128-224v320q0 40-28 68t-68 28h-1472q-40 0-68-28t-28-68v-320q0-40 28-68t68-28h427q21 56 70.5 92t110.5 36h256q61 0 110.5-36t70.5-92h427q40 0 68 28t28 68zm-325-648q-17 40-59 40h-256v448q0 26-19 45t-45 19h-256q-26 0-45-19t-19-45v-448h-256q-42 0-59-40-17-39 14-69l448-448q18-19 45-19t45 19l448 448q31 30 14 69z"></path>
+</svg>
+</span>
+  <!-- /ko -->
+  <!-- ko if: props.labelText -->
+  <span class="oit-overlay-text" data-bind="text: props.labelText">Déposez le fichier ici pour le charger</span>
+  <!-- /ko -->
+</div>
+<div data-bind="_ojNodeStorage_" class="oj-subtree-hidden" style="display: none;"></div></oit-wc-oit-overlay>
+
+  <!-- Dialog -->
+
+  <!--oj-bind-if test='[[ dialog ]]'--><!--ko if: dialog --><!--/ko--><!--/oj-bind-if-->
+
+</div>
+<div data-bind="_ojNodeStorage_" class="oj-subtree-hidden" style="display: none;"></div></inlay-oracle-chat-embedded><script id="oit-loader" src="./loader-frame.js.téléchargement" async="" data-oit-theme="crimson" data-oit-registry-url="https://equity-bcdc.widget.custhelp.com/s/oit/latest"></script><iframe src="javascript:false" title="" role="presentation" style="position: absolute; width: 0px; height: 0px; border: 0px;" src="./saved_resource(1).html"></iframe><script async="" src="./require.js.téléchargement"></script><div style="display: none;"></div></body></html>
